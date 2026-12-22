@@ -9,20 +9,12 @@ The public download home for **Plasma Launcher**, the Steam catalog launcher set
 ## Structure
 
 - `src/App.tsx` — Hero (reactive image), Inside the app section (`AppViewer`), Download, footer.
-- `src/components/AppViewer.tsx` — **clean interactive view of the app's screens** (current app
-  source: `C:\AI-WORKSPACE\Projects\SteamPulse\src`), five tabs above the frame: Room, Store terminal,
-  Game file, Library, Test bench.
-  - Room: the app's own room stage rendered at 1920×1080 (`public/brand/app-room.jpg`) — no overlays.
-  - Store terminal: RobCo header, live search, five lists (Best match, Highest FPS, On sale, Free,
-    Saved), rows with real Steam cover thumbnails (unfiltered) and click-through to a game file.
-  - Game file: dossier with clean real Steam screenshots and thumbnail switch, tags, FPS forecast.
-  - Library: owned games as real Steam library covers on wooden planks; clicking a book opens its file.
-  - Test bench: hardware profile + sample forecast. No busy extra chrome, no tube/vignette/scanline
-    filters over covers, screenshots or listings.
-  - Catalog rows are sample data for the preview; cover art and screenshots are real Steam media
-    (`public/media/covers/`, `public/media/cs2-*.jpg`).
-- `src/config.ts` — **single place to set the installer link** (`SITE.downloadUrl`). Empty = button
-  shows "BUILD IN PROGRESS". When the verified installer exists, set the URL, rebuild, redeploy.
+- `src/components/AppViewer.tsx` — **real screenshots of the installed Plasma Launcher** (from
+  `C:\AI-WORKSPACE\Projects\SteamPulse\design\after`, captured 22 Dec 2026 at 1366×767), shown via
+  seven tabs: Room, Store terminal, Game page, Library, Test bench, Radio, Fuse box. Images are stored
+  in `public/media/app/` and displayed unfiltered. No reconstruction; every button is a tab that works.
+- `src/config.ts` — installer link (`SITE.downloadUrl`), live now: GitHub Release v1.0.0 asset
+  `PlasmaLauncher-Setup.exe` (12,381,868 bytes, SHA-256 c22fc5f5dbf1020477f745444d349141ec18770566c6638454c36fc24309cd7d).
 - `src/styles.css` — layout, tokens, responsive rules, reduced-motion handling.
 - `public/brand/` — `hero-fallout.jpg` (reactive hero key art), `app-room.jpg` (actual app room
   render), Q-35 weapon cut-out logo (`q35-weapon.png`), transparent icons 16–512 and

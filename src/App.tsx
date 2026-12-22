@@ -76,7 +76,7 @@ function Download() {
                 Download the launcher <em className="btn-status">BUILD IN PROGRESS</em>
               </span>
             )}
-            <span className="download-note">{ready ? "Latest build" : "Installer in final build — the download opens here when ready."}</span>
+            <span className="download-note">{ready ? SITE.buildStatus : "Installer in final build — the download opens here when ready."}</span>
           </div>
           <ul className="download-facts">
             <li>Windows 10 or 11 (64-bit)</li>

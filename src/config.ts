@@ -1,13 +1,11 @@
 /**
- * Single place to update once the installer is verified and uploaded.
- * Leave downloadUrl empty while the build is in progress (the download button shows "coming soon").
- * Example when the GitHub release asset exists:
- *   downloadUrl: "https://github.com/XOJCODE/plasma-launcher/releases/latest/download/PlasmaLauncher-Setup.exe"
+ * Download target: GitHub Releases asset uploaded from the verified Tauri build
+ * (Plasma Launcher_1.0.0_x64-setup.exe, 12,381,868 bytes).
  */
 export const SITE = {
   name: "Plasma Launcher",
   repoUrl: "https://github.com/XOJCODE/plasma-launcher",
-  downloadUrl: "",
-  buildStatus: "Installer in final build — download opens here when ready",
-  requirements: ["Windows 10 or 11 (64-bit)", "Desktop app · Rust + Tauri", "No account · no telemetry"],
+  downloadUrl: "https://github.com/XOJCODE/plasma-launcher/releases/download/v1.0.0/PlasmaLauncher-Setup.exe",
+  buildStatus: "Version 1.0.0 · 11.8 MB · Windows 10/11 installer",
+  requirements: ["Windows 10 or 11 (64-bit)", "Free · no account · no telemetry", "Rust + Tauri desktop app · local library"],
 };
