@@ -9,24 +9,18 @@ The public download home for **Plasma Launcher**, the Steam catalog launcher set
 ## Structure
 
 - `src/App.tsx` — Hero (reactive image), Inside the app section (`AppViewer`), Download, footer.
-- `src/components/AppViewer.tsx` — **interactive reconstruction of the current app** (source of truth:
-  `C:\AI-WORKSPACE\Projects\SteamPulse\src`). Mirrors the app's actual stations and views:
-  - Room: the app's rendered room (`public/brand/app-room.jpg`, captured from the app's own WebGL
-    stage) with the `[E] Use store terminal` prompt, station keys 1–5, and `Way out`.
-  - RobCo Terminal → `Server 1: Store catalog`: RobCo header, store lists (Best match, Popular,
-    Highest FPS, Smooth deals, On sale, Free, New, Most played, Upcoming, Saved), live search,
-    table columns Title / FPS here / Reviews / Released / Price, click a row to open its file.
-  - Game file: `File <appid>: <title>` dossier with the visual record (real Steam screenshots)
-    displayed **inside the terminal**, thumbnail strip, tags and the FPS forecast panel.
-  - Bookshelf → `Server 2: Your games`: owned games as covers on wooden planks, or list mode,
-    with find / All / Installed / Favourites / covers / list controls.
-  - Test Bench → `This PC` profile + sample forecast with preset buttons.
-  - Radio → store signal / local SQLite index / resumable sync.
-  - Fuse Box → settings with a working Tube curvature toggle.
-  - The CRT shell mirrors `SteamPulse/src/parts/Crt.tsx` (glass header, tube mask, plinth with
-    RobCo Termlink vents + Power button, footer with `[Esc] Step back` + station nav).
-  - Catalog rows are labelled sample data in the viewer chrome; media shown is real Steam store
-    media for Counter-Strike 2 (`public/media/cs2-3.jpg`, `cs2-4.jpg`).
+- `src/components/AppViewer.tsx` — **clean interactive view of the app's screens** (current app
+  source: `C:\AI-WORKSPACE\Projects\SteamPulse\src`), five tabs above the frame: Room, Store terminal,
+  Game file, Library, Test bench.
+  - Room: the app's own room stage rendered at 1920×1080 (`public/brand/app-room.jpg`) — no overlays.
+  - Store terminal: RobCo header, live search, five lists (Best match, Highest FPS, On sale, Free,
+    Saved), rows with real Steam cover thumbnails (unfiltered) and click-through to a game file.
+  - Game file: dossier with clean real Steam screenshots and thumbnail switch, tags, FPS forecast.
+  - Library: owned games as real Steam library covers on wooden planks; clicking a book opens its file.
+  - Test bench: hardware profile + sample forecast. No busy extra chrome, no tube/vignette/scanline
+    filters over covers, screenshots or listings.
+  - Catalog rows are sample data for the preview; cover art and screenshots are real Steam media
+    (`public/media/covers/`, `public/media/cs2-*.jpg`).
 - `src/config.ts` — **single place to set the installer link** (`SITE.downloadUrl`). Empty = button
   shows "BUILD IN PROGRESS". When the verified installer exists, set the URL, rebuild, redeploy.
 - `src/styles.css` — layout, tokens, responsive rules, reduced-motion handling.

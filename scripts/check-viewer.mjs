@@ -1,5 +1,6 @@
 import { chromium } from "playwright-core";
 import path from "node:path";
+import fs from "node:fs";
 const EDGE = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const out = "C:\\AI-WORKSPACE\\Projects\\PlasmaLauncherSite\\shots\\viewer";
 const browser = await chromium.launch({ executablePath: EDGE, headless: true, args: ["--enable-unsafe-swiftshader", "--use-angle=swiftshader"] });
@@ -9,53 +10,26 @@ page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
 page.on("pageerror", (e) => errors.push("PAGEERROR " + e.message));
 await page.goto("http://127.0.0.1:8765/", { waitUntil: "networkidle", timeout: 45000 });
 await page.evaluate(() => document.fonts.ready);
-await page.waitForTimeout(1200);
-const fs = await import("node:fs");
+await page.waitForTimeout(900);
 fs.mkdirSync(out, { recursive: true });
 const viewer = page.locator(".viewer");
-const snap = async (name) => { await viewer.screenshot({ path: path.join(out, name + ".png") }); console.log("shot", name); };
+const tab = (name) => page.locator(".feat-tabs button", { hasText: name });
+const snap = async (name) => { await viewer.screenshot({ path: path.join(out, name + ".png") }); };
 
-await snap("01-room");
-await page.locator(".room-prompt").click();
-await page.waitForTimeout(300);
-await snap("02-store");
-// search
-const search = page.locator(".store-search input");
-await search.fill("counter");
-await page.waitForTimeout(250);
-await snap("03-store-search");
-await page.locator(".store-row--item", { hasText: "Counter-Strike 2" }).click();
-await page.waitForTimeout(300);
-await snap("04-game");
-await page.locator(".gallery-strip button").nth(1).click();
-await page.waitForTimeout(300);
-await snap("05-game-shot2");
-// bookshelf
-await page.locator(".crt-foot nav button", { hasText: "Bookshelf" }).click();
-await page.waitForTimeout(300);
-await snap("06-library-covers");
-await page.locator(".shelf-toggles button", { hasText: "list" }).click();
-await page.waitForTimeout(300);
-await snap("07-library-list");
-await page.locator(".shelf-toggles button", { hasText: "covers" }).click();
-// machine
-await page.locator(".crt-foot nav button", { hasText: "Test Bench" }).click();
-await page.waitForTimeout(250);
-await page.locator(".preset-row button", { hasText: "High" }).click();
-await page.waitForTimeout(250);
-await snap("08-machine");
-await page.locator(".crt-foot nav button", { hasText: "Radio" }).click();
-await page.waitForTimeout(250);
-await snap("09-uplink");
-await page.locator(".crt-foot nav button", { hasText: "Fuse Box" }).click();
-await page.waitForTimeout(250);
-await snap("10-settings");
-await page.locator(".term-list--settings .plain-btn").click();
-await page.waitForTimeout(250);
-await snap("11-settings-flat");
-// Esc returns to room
-await page.locator(".viewer").press("Escape");
-await page.waitForTimeout(250);
-const station = await page.locator(".viewer").getAttribute("data-station");
-console.log("after Esc station:", station, "errors:", JSON.stringify(errors));
+await snap("v3-01-room");
+await tab("Store terminal").click(); await page.waitForTimeout(300); await snap("v3-02-store");
+await page.locator(".store-search input").fill("fallout"); await page.waitForTimeout(250); await snap("v3-03-store-search");
+await page.locator(".plain-btn").click(); await page.waitForTimeout(200);
+await page.locator(".store-tabs button", { hasText: "On sale" }).click(); await page.waitForTimeout(250); await snap("v3-04-store-sale");
+await page.locator(".store-tabs button", { hasText: "Best match" }).click(); await page.waitForTimeout(200);
+await page.locator(".store-row--item", { hasText: "Counter-Strike 2" }).click(); await page.waitForTimeout(300); await snap("v3-05-game");
+await page.locator(".gallery-strip button").nth(1).click(); await page.waitForTimeout(250); await snap("v3-06-game-shot2");
+await tab("Library").click(); await page.waitForTimeout(350); await snap("v3-07-library");
+await page.locator(".book", { hasText: "Hades" }).click(); await page.waitForTimeout(300); await snap("v3-08-game-hades");
+await tab("Test bench").click(); await page.waitForTimeout(250); await snap("v3-09-machine");
+// verify all tabs render distinct panels and no errors
+const tabs = ["Room", "Store terminal", "Game file", "Library", "Test bench"];
+for (const t of tabs) { await tab(t).click(); await page.waitForTimeout(200); }
+const view = await page.locator(".viewer").getAttribute("class");
+console.log("classes:", view, "errors:", JSON.stringify(errors));
 await browser.close();

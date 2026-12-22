@@ -616,7 +616,7 @@ button, input { font: inherit; }
 .game-bar h2 { font-family: var(--font-mono); font-size: 0.98rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 3px; }
 .game-bar p { margin: 0; font-size: 0.6rem; opacity: 0.75; }
 .game-price { font-size: 0.64rem; border: 1px solid currentColor; padding: 2px 7px; white-space: nowrap; text-transform: uppercase; }
-.game-cols { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.game-cols { display: grid; grid-template-columns: minmax(0, 1.34fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .game-col { min-width: 0; }
 .game-col h3, .machine h3, .uplink h3, .fuse h3, .forecast h3, .crt-body h3 {
   margin: 0 0 6px;
@@ -860,3 +860,71 @@ button, input { font: inherit; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .hero-bg img { transform: none; }
 }
+
+/* ============================================================
+   v3 clean pass â€” fewer controls, real artwork shown unfiltered
+   ============================================================ */
+#app, #download { scroll-margin-top: 70px; }
+
+.feat { display: flex; flex-direction: column; gap: 14px; }
+.feat-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.feat-tabs button {
+  background: rgba(14, 11, 8, 0.72);
+  border: 1px solid rgba(230, 199, 155, 0.3);
+  color: #d9c4a0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.feat-tabs button:hover { background: rgba(240, 182, 76, 0.12); border-color: rgba(240, 182, 76, 0.6); color: #ffe0a6; transform: translateY(-1px); }
+.feat-tabs button.is-on { background: linear-gradient(180deg, #ffc966, #edaa3e); color: #1b1207; border-color: #ffe0a2; font-weight: 600; }
+
+.viewer--room { padding: 0; background: #060504; }
+.room-shot { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block; }
+
+/* No vignette, glare or scanline overlay on top of covers or media. */
+.glass::before, .glass::after { display: none; }
+
+.row-art {
+  width: 42px;
+  height: 23px;
+  flex: none;
+  object-fit: cover;
+  display: block;
+  border: 1px solid rgba(157, 243, 111, 0.24);
+}
+.store-title { gap: 9px; }
+
+.gallery-stage--clean { border-color: rgba(157, 243, 111, 0.45); }
+.gallery-stage--clean img { filter: none; }
+.gallery-strip--clean button { opacity: 1; border-color: rgba(157, 243, 111, 0.35); }
+.gallery-strip--clean button img { opacity: 1; filter: none; }
+.gallery-strip--clean button.is-on { border-color: #c2ff9c; box-shadow: 0 0 0 1px rgba(194, 255, 156, 0.6); }
+
+.gallery-cover { border: 1px solid rgba(157, 243, 111, 0.45); background: #050a06; overflow: hidden; }
+.gallery-cover img { width: 100%; height: auto; display: block; }
+
+/* Bookshelf uses the real Steam library covers, unfiltered. */
+.crt--library .crt-head { color: #ecd6b1; }
+.book { height: 216px; padding: 0; }
+.book img { width: 100%; height: 152px; flex: none; object-fit: cover; display: block; border-bottom: 1px solid rgba(230, 199, 155, 0.35); }
+.book-title { display: block; padding: 7px 8px 2px; font-size: 0.62rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.3; }
+.book-fps { display: block; margin-top: auto; padding: 0 8px 8px; font-size: 0.52rem; opacity: 0.86; }
+.plank-row { min-height: 218px; }
+
+.machine-cols .term-list li:last-child { border-bottom: 0; }
+
+@media (max-width: 720px) {
+  .feat-tabs { gap: 5px; }
+  .feat-tabs button { padding: 7px 10px; font-size: 0.58rem; letter-spacing: 0.08em; }
+  .viewer--room { height: auto; }
+  .viewer--room .room-shot { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .plank-row { min-height: 0; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .book { width: 132px; height: 212px; flex: none; }
+  .book img { height: 142px; }
+}
+
