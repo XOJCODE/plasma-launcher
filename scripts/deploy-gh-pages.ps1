@@ -16,5 +16,6 @@ git -c user.name="Josh" -c user.email="xojcode@users.noreply.github.com" commit 
 git remote add origin "https://github.com/$repo.git"
 git push --force origin gh-pages
 if ($LASTEXITCODE -ne 0) { throw "push failed" }
-Remove-Item $tmp -Recurse -Force
+Set-Location $site
+Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
 Write-Output "Published: https://xojcode.github.io/plasma-launcher/"
