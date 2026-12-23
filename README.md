@@ -4,11 +4,12 @@
   </a>
 </div>
 
-<h1 align="center">Plasma Launcher</h1>
+<h1 align="center">Plasma Launcher: a Steam catalog launcher in a Fallout room</h1>
 
 <p align="center">
-  <strong>A Steam catalog launcher set inside a Fallout room.</strong><br>
-  Walk the office. Search the store. Check how your PC would run a game. Press <kbd>Tab</kbd> for the Pip-Boy.
+  <strong>Plasma Launcher is a free Steam catalog launcher for Windows 10 and 11, set inside a Fallout room.</strong><br>
+  Walk the office. Search the store. Check how your PC would run a game. Press <kbd>Tab</kbd> for the Pip-Boy.<br>
+  <a href="https://xojcode.github.io/plasma-launcher/">Visit the Plasma Launcher website</a> · <a href="https://github.com/XOJCODE/plasma-launcher/releases/latest">Download it from GitHub releases</a>
 </p>
 
 <p align="center">
@@ -62,7 +63,7 @@ Most launchers are lists. Plasma Launcher puts the store, your library, your PC'
   </tr>
 </table>
 
-More screens — first-launch intro, media viewer, audio mixer, controller prompts and the Help stand — are on the [website](https://xojcode.github.io/plasma-launcher/#app).
+More screens — first-launch intro, media viewer, audio mixer, controller prompts and the Help stand — are on the [website](https://xojcode.github.io/plasma-launcher/#pipboy).
 
 ## Performance
 
@@ -77,13 +78,14 @@ Measured on the HP laptop: AMD Ryzen 3 3300U, Radeon Vega 6, 8 GB RAM, 1366×768
 
 ## Download
 
-**Windows 10 / 11 (64-bit)** · free · no account · no telemetry · **v1.2.0**
+**Windows 10 / 11 (64-bit)** · free · no account · no telemetry · **v1.2.1**
 
 - **[Download the latest release](https://github.com/XOJCODE/plasma-launcher/releases/latest)**
+- `PlasmaLauncher-Setup.exe` (324 MB) is the full installer. `PlasmaLauncher-Update.exe` (18 MB) is the update the app fetches for itself.
 - Optional installer components: pre-cached store data and the soundtrack pack.
 - Music can also be installed later from **Settings → Soundtrack pack**.
 - Later updates install from inside the app: **Settings → Updates** or the Fuse Box badge.
-- Already on v1.0.0? Install v1.2.0 once; every later update arrives inside the app.
+- Already on v1.0.0? Install v1.2.1 once; every later update arrives inside the app.
 
 > The installer is not code-signed yet, so Windows SmartScreen may ask you to confirm. The app verifies every update against its own signature before installing.
 

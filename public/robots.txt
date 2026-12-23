@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xojcode.github.io/plasma-launcher/sitemap.xml
