@@ -2,7 +2,7 @@
  * Brand mark: the Q-35 Matter Modulator plasma rifle cut-out on a transparent background.
  * Source art: the game weapon render in design/references/q35-matter-modulator-reference.png,
  * trimmed and exported by code to public/brand (weapon, transparent icons, multi-size .ico).
- * No box, plate or background tile — just the weapon.
+ * No box, plate or background tile - just the weapon.
  */
 export function Q35Mark({
   width = 72,

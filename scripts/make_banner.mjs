@@ -9,7 +9,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const dataUrl = (p, mime) => `data:${mime};base64,${fs.readFileSync(path.join(root, p)).toString("base64")}`;
-const room = dataUrl("public/media/app/room.png", "image/png");
+const room = dataUrl("public/brand/hero-room.jpg", "image/jpeg");
 const store = dataUrl("public/media/app/store.png", "image/png");
 const logo = dataUrl("public/brand/q35-weapon.png", "image/png");
 
@@ -28,16 +28,16 @@ function htmlBanner() {
     .eyebrow img{width:74px;height:auto;filter:drop-shadow(0 0 10px rgba(255,179,71,.35))}
     h1{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:118px;line-height:.88;letter-spacing:.015em;margin:16px 0 10px;text-shadow:0 3px 0 rgba(0,0,0,.5)}
     p.sub{font-size:19px;line-height:1.45;color:#e6d9c0;max-width:620px}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-    .chip{border:1px solid rgba(255,179,71,.45);background:rgba(9,8,6,.62);color:#f1e2c4;font-size:12px;letter-spacing:.12em;padding:6px 11px;text-transform:uppercase}
+    .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
+    .chip{border:1px solid rgba(255,179,71,.45);background:rgba(9,8,6,.62);color:#f1e2c4;font-size:11px;letter-spacing:.12em;padding:5px 9px;text-transform:uppercase}
     .url{position:absolute;right:34px;bottom:26px;color:rgba(244,234,212,.72);font-size:12px;letter-spacing:.08em}
   </style></head><body><div class="wrap">
     <div class="bg"></div><div class="shade"></div><div class="grain"></div>
     <div class="inner">
       <div class="eyebrow"><img src="${logo}" alt=""> Steam catalog in a Fallout room</div>
       <h1>PLASMA LAUNCHER</h1>
-      <p class="sub">Search Steam, tidy your library, and see how your PC would run it — from inside a Fallout-style room.</p>
-      <div class="chips"><span class="chip">Free</span><span class="chip">Windows 10 / 11</span><span class="chip">Pip-Boy 3000</span><span class="chip">Radio</span><span class="chip">In-app updates</span></div>
+      <p class="sub">Walk the office. Search the store. Check FPS for your PC. Press Tab for the Pip-Boy.</p>
+      <div class="chips"><span class="chip">Free</span><span class="chip">Windows 10 / 11</span><span class="chip">v1.2.0</span><span class="chip">Pip-Boy 3000</span><span class="chip">Radio</span><span class="chip">In-app updates</span></div>
     </div>
     <div class="url">github.com/XOJCODE/plasma-launcher</div>
   </div></body></html>`;
@@ -64,7 +64,7 @@ function htmlOg() {
     <div class="inner">
       <div class="eyebrow"><img src="${logo}" alt=""> Steam catalog in a Fallout room</div>
       <h1>PLASMA LAUNCHER</h1>
-      <div class="bottom"><p class="sub">Search Steam, tidy your library, and see how your PC would run it.</p><div class="url">github.com/XOJCODE/plasma-launcher</div></div>
+      <div class="bottom"><p class="sub">Walk the office. Search the store. Check FPS for your PC. Press Tab for the Pip-Boy.</p><div class="url">github.com/XOJCODE/plasma-launcher</div></div>
     </div>
   </body></html>`;
 }
