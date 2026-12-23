@@ -115,4 +115,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\deploy-gh-pages.ps1
 
 Plasma Launcher is an unofficial, fan-made project. Not affiliated with, endorsed by, or sponsored by Bethesda Softworks, ZeniMax Media, Obsidian Entertainment, or Valve Corporation / Steam. Fallout and all related names and trademarks belong to their owners.
 
-The complete release bundles the owner-supplied soundtrack, public-domain radio recordings and recorded CC0/public-domain sound effects. See `CREDITS.md` / `SOUND-CREDITS` inside the release for sources and licences. Any third-party audio supplied by a user remains the user's responsibility. Trailer audio: score generated with Lyria via soundza.com; sound effects from soundza.com.
+The complete release bundles, public-domain radio recordings and recorded CC0/public-domain sound effects. See `CREDITS.md` / `SOUND-CREDITS` inside the release for sources and licences. Any third-party audio supplied by a user remains the user's responsibility. Trailer audio: score generated with Lyria via soundza.com; sound effects from soundza.com.
