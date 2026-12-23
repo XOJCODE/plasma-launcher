@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parent.parent
 FFMPEG = Path(r"C:\AI-WORKSPACE\Tools\ffmpeg\ffmpeg-9.1-essentials_build\bin\ffmpeg.exe")
 BUILD = ROOT / "design" / "trailer-build"
 FONTS = Path(r"C:\Windows\Fonts")
+TRAILER_AUDIO = Path(r"C:\AI-WORKSPACE\Plasma-Launcher-Sounds\trailer")
+SOURCED_AUDIO = Path(r"C:\AI-WORKSPACE\Plasma-Launcher-Sounds\sourced")
 
 SCENES = [
     dict(kind="title", image="public/brand/hero-fallout.jpg"),
@@ -131,15 +133,78 @@ def main() -> int:
         "-movflags", "+faststart", "-r", str(FPS), str(silent),
     ])
 
-    # ---- add subtle CC0 room ambience bed ----
-    amb = Path(r"C:\AI-WORKSPACE\Plasma-Launcher-Sounds\sourced\room_ambience.wav")
+    # ---- layered trailer score + Fallout-style SFX ----
     final = BUILD / "trailer.mp4"
-    if amb.exists():
+    layers: list[dict] = []
+
+    def add_layer(path: Path, start: float = 0.0, gain: float = 1.0, trim_start: float = 0.0,
+                  dur: float | None = None, fade_in: float = 0.0, fade_out: float = 0.0,
+                  fade_out_start: float | None = None) -> None:
+        if path.exists():
+            layers.append(dict(path=path, start=start, gain=gain, trim_start=trim_start, dur=dur,
+                               fade_in=fade_in, fade_out=fade_out, fade_out_start=fade_out_start))
+
+    # Lyria score (generated via Soundza): 44-66.1 s has a quiet intro then a driving build.
+    add_layer(TRAILER_AUDIO / "music_lyria.wav", 0.0, 1.0, trim_start=44.0, dur=total,
+              fade_in=0.35, fade_out=1.2, fade_out_start=total - 1.2)
+    # Low room-tone bed (CC0 recorded ambience) under the score.
+    add_layer(SOURCED_AUDIO / "room_ambience.wav", 0.0, 0.13, dur=total,
+              fade_in=1.0, fade_out=2.0, fade_out_start=total - 2.0)
+    # Deep impacts on title and outro.
+    add_layer(TRAILER_AUDIO / "impact_dark_boom.wav", 0.15, 0.55)
+    add_layer(TRAILER_AUDIO / "impact_dark_boom.wav", 19.0, 0.62)
+    # Fast whooshes on scene cuts; longer sweeps build into the bigger transitions.
+    for t in (2.48, 7.88, 13.28, 15.98):
+        add_layer(TRAILER_AUDIO / "whoosh_fast_chop.wav", t, 0.38)
+    for t in (3.2, 8.6, 16.7):
+        add_layer(TRAILER_AUDIO / "whoosh_cinematic_sweep.wav", t, 0.42)
+    # Terminal beeps for the store and Pip-Boy scenes.
+    add_layer(TRAILER_AUDIO / "terminal_beep6.wav", 5.75, 0.22)
+    add_layer(TRAILER_AUDIO / "terminal_beep7.wav", 5.98, 0.20)
+    add_layer(TRAILER_AUDIO / "terminal_beep6.wav", 11.0, 0.25)
+    add_layer(TRAILER_AUDIO / "terminal_beep7.wav", 11.22, 0.22)
+    # Radio static under the Radio scene; mechanical relay clicks on Game and Trailers.
+    add_layer(TRAILER_AUDIO / "radio_static_transition.wav", 13.7, 0.28, dur=2.8,
+              fade_out=0.8, fade_out_start=2.0)
+    add_layer(TRAILER_AUDIO / "relay_switch_click.wav", 8.35, 0.35)
+    add_layer(TRAILER_AUDIO / "relay_switch_click.wav", 16.28, 0.45)
+
+    if layers:
+        inputs: list[str] = ["-i", str(silent)]
+        for layer in layers:
+            inputs += ["-i", str(layer["path"])]
+        parts = []
+        mix_inputs = []
+        for i, layer in enumerate(layers, start=1):
+            f = [f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo"]
+            if layer["trim_start"] or layer["dur"]:
+                trim = f"atrim=start={layer['trim_start']}"
+                if layer["dur"]:
+                    trim += f":duration={layer['dur']}"
+                f.append(trim)
+            f.append("asetpts=PTS-STARTPTS")
+            if layer["gain"] != 1.0:
+                f.append(f"volume={layer['gain']}")
+            if layer["fade_in"]:
+                f.append(f"afade=t=in:st=0:d={layer['fade_in']}")
+            if layer["fade_out"]:
+                f.append(f"afade=t=out:st={layer['fade_out_start']}:d={layer['fade_out']}")
+            if layer["start"]:
+                ms = int(round(layer["start"] * 1000))
+                f.append(f"adelay={ms}|{ms}")
+            out = f"[a{i}]"
+            parts.append(",".join(f) + out)
+            mix_inputs.append(out)
+        parts.append(
+            "".join(mix_inputs)
+            + f"amix=inputs={len(layers)}:duration=longest:normalize=0,atrim=0:{total},"
+            + "asetpts=PTS-STARTPTS,loudnorm=I=-14:TP=-1.0:LRA=7,aresample=48000[a]"
+        )
+        (BUILD / "audio_mix.txt").write_text(";\n".join(parts), encoding="utf-8")
         run([
-            str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error",
-            "-i", str(silent), "-i", str(amb),
-            "-filter_complex", f"[1:a]atrim=0:{total},volume=0.9,afade=t=in:st=0:d=1.2,afade=t=out:st={total-1.6:.2f}:d=1.6[a]",
-            "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "112k", "-shortest", str(final),
+            str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error", *inputs,
+            "-/filter_complex", "audio_mix.txt", "-map", "0:v", "-map", "[a]",
+            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", str(final),
         ])
     else:
         shutil.copyfile(silent, final)

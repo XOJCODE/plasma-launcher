@@ -154,7 +154,7 @@ function Footer() {
     <footer className="footer">
       <div className="wrap footer-inner">
         <LogoLockup compact />
-        <p className="legal">Plasma Launcher is an unofficial, fan-made launcher. Not affiliated with, endorsed by, or sponsored by Bethesda Softworks, ZeniMax Media, Obsidian Entertainment, or Valve Corporation / Steam. Fallout and all related names and trademarks belong to their owners. This complete release bundles the owner-supplied soundtrack, public-domain radio recordings, and recorded CC0/public-domain sound effects credited in CREDITS.md. Any third-party audio supplied by a user remains the user's responsibility.</p>
+        <p className="legal">Plasma Launcher is an unofficial, fan-made launcher. Not affiliated with, endorsed by, or sponsored by Bethesda Softworks, ZeniMax Media, Obsidian Entertainment, or Valve Corporation / Steam. Fallout and all related names and trademarks belong to their owners. This complete release bundles the owner-supplied soundtrack, public-domain radio recordings, and recorded CC0/public-domain sound effects credited in CREDITS.md. Trailer score generated with Lyria via soundza.com; trailer sound effects from soundza.com. Any third-party audio supplied by a user remains the user's responsibility.</p>
         <span>© 2026 Plasma Launcher · <a href={SITE.repoUrl}>GitHub</a></span>
       </div>
     </footer>
