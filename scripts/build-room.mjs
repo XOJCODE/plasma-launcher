@@ -20,10 +20,12 @@ const browser = await chromium.launch({ executablePath: "C:/Program Files (x86)/
 const page = await browser.newPage();
 page.on("pageerror", (e) => console.error(String(e)));
 await page.goto(base);
-const { total, kept } = await page.evaluate(() => window.cull("/room.bin"));
+const { total, kept, shown } = await page.evaluate(() => window.cull("/room.bin"));
 await browser.close();
 server.close();
 const seen = Buffer.from(kept, "base64");
+const stretch = shown.map((s) => Buffer.from(s, "base64"));
+const has = (bits, t) => (bits[t >> 3] >> (t & 7)) & 1;
 
 const size = bin.readUInt32LE(0);
 const head = JSON.parse(bin.subarray(4, 4 + size).toString());
@@ -32,15 +34,19 @@ const start = 4 + size;
 const copy = bin.buffer.slice(bin.byteOffset + start, bin.byteOffset + bin.length);
 const old = { pos: new Uint16Array(copy, 0, n * 4), nor: new Int8Array(copy, n * 8, n * 4), light: new Uint8Array(copy, n * 12, n * 4), uv: new Float32Array(copy, n * 16, n * 2), idx: new Uint32Array(copy, n * 24, head.corners) };
 const names = new Map();
+// The spare fourth number of a position says which stretches of the walk (STRETCHES in path.ts) can see it.
+const flags = new Map();
 const order = [];
 const steps = [];
 const groups = [];
 for (const g of head.groups) {
   const begun = steps.length;
   for (let t = g.start / 3; t < (g.start + g.count) / 3; t++) {
-    if (!(seen[t >> 3] & (1 << (t & 7)))) continue;
+    if (!has(seen, t)) continue;
+    const mask = has(stretch[0], t) | (has(stretch[1], t) << 1);
     for (let k = 0; k < 3; k++) {
       const v = old.idx[t * 3 + k];
+      flags.set(v, (flags.get(v) ?? 0) | mask);
       if (!names.has(v)) { steps.push(0); names.set(v, order.length); order.push(v); }
       else steps.push(order.length - names.get(v));
     }
@@ -49,11 +55,13 @@ for (const g of head.groups) {
 }
 const m = order.length;
 const pick = (src, wide, Kind, tidy = (x) => x) => { const out = new Kind(m * wide); order.forEach((v, i) => { for (let k = 0; k < wide; k++) out[i * wide + k] = tidy(src[v * wide + k], k); }); return Buffer.from(out.buffer); };
+order.forEach((v) => { old.pos[v * 4 + 3] = flags.get(v); });
+const positions = pick(old.pos, 4, Uint16Array);
 let json = JSON.stringify({ points: m, corners: steps.length, range: head.range, groups });
 while ((4 + json.length) % 4) json += " ";
 const lead = Buffer.alloc(4);
 lead.writeUInt32LE(json.length);
-const raw = Buffer.concat([lead, Buffer.from(json), pick(old.pos, 4, Uint16Array, (x, k) => (k === 3 ? 0 : x)), pick(old.nor, 4, Int8Array), pick(old.light, 4, Uint8Array), pick(old.uv, 2, Float32Array, (x) => Math.round(x * 4096) / 4096), Buffer.from(Uint32Array.from(steps).buffer)]);
+const raw = Buffer.concat([lead, Buffer.from(json), positions, pick(old.nor, 4, Int8Array), pick(old.light, 4, Uint8Array), pick(old.uv, 2, Float32Array, (x) => Math.round(x * 4096) / 4096), Buffer.from(Uint32Array.from(steps).buffer)]);
 fs.mkdirSync(to, { recursive: true });
 // Gzip under a neutral name, so no server unpacks it on the way.
 fs.writeFileSync(path.join(to, "room.dat"), zlib.gzipSync(raw, { level: 9 }));

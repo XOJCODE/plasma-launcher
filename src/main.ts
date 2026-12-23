@@ -14,7 +14,7 @@ const stillTall = $<HTMLSourceElement>(".room source");
 const solid = $("#solid");
 const plan = $(".plan");
 const marks = $(".marks");
-const me = $<SVGGElement>("#me");
+const me = $<SVGSVGElement>("#me");
 const here = $("#here");
 const sections = all(".stop");
 
@@ -66,7 +66,7 @@ function follow(now = false) {
   const id = STOPS[stop].id;
   if (stop !== shown) {
     shown = stop;
-    for (const a of all(".plan a")) a.toggleAttribute("aria-current", a.dataset.at === id);
+    for (const a of all(".plan a")) a.dataset.at === id ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current");
     here.textContent = names[id] ?? "";
     if (!live) showStill(id);
   }
@@ -78,13 +78,25 @@ function follow(now = false) {
   const inSolid = scrollY + innerHeight > block[0] + 40 && scrollY < block[1] - innerHeight * 0.25;
   const past = scrollY + innerHeight > document.body.scrollHeight - 60;
   marks.toggleAttribute("data-off", t > 0.04);
-  plan.toggleAttribute("data-off", t < 0.5 || inSolid || past);
+  const away = t < 0.5 || inSolid || past;
+  plan.toggleAttribute("data-off", away);
+  plan.inert = away;
   viewAt(t, false, spot);
-  me.setAttribute("transform", `translate(${spot.x.toFixed(2)} ${spot.z.toFixed(2)}) rotate(${((spot.yaw * 180) / Math.PI).toFixed(1)})`);
+  // 17.358 px to the metre, from the corner of the plan.
+  me.style.transform = `translate(${((spot.x + 5.3) * 17.358).toFixed(1)}px, ${((spot.z + 4.8) * 17.358).toFixed(1)}px) rotate(${spot.yaw.toFixed(3)}rad)`;
 }
 function showStill(id: StopId) {
   stillTall.srcset = `./room/still/${id}-tall.webp`;
   stillImage.src = `./room/still/${id}.webp`;
+}
+// Point at a dot on the plan and it says which station that is.
+for (const a of all(".plan a")) {
+  const name = () => void (here.textContent = names[a.dataset.at!]);
+  const back = () => void (here.textContent = names[STOPS[shown].id] ?? "");
+  a.addEventListener("pointerenter", name);
+  a.addEventListener("focus", name);
+  a.addEventListener("pointerleave", back);
+  a.addEventListener("blur", back);
 }
 let asked = 0;
 const later = () => void (asked ||= requestAnimationFrame(() => { asked = 0; follow(); slide(); }));

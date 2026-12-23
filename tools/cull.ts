@@ -1,8 +1,11 @@
-/** Finds every triangle the page's walk can ever see, so the rest need not be sent. Runs in a browser. */
+/**
+ * Finds every triangle the page's walk can ever see, so the rest need not be sent, and which of them show
+ * from each stretch of it, so the rest need not be drawn there. Runs in a browser.
+ */
 import * as THREE from "three";
-import { STOPS, viewAt, type View } from "../src/room/path";
+import { STOPS, STRETCHES, viewAt, type View } from "../src/room/path";
 
-declare global { interface Window { cull(url: string): Promise<{ total: number; kept: string }> } }
+declare global { interface Window { cull(url: string): Promise<{ total: number; kept: string; shown: string[] }> } }
 window.cull = async (url) => {
   const file = await (await fetch(url)).arrayBuffer();
   const size = new DataView(file).getUint32(0, true);
@@ -13,7 +16,7 @@ window.cull = async (url) => {
   const tris = index.length / 3;
   const at = new Float32Array(tris * 9);
   const id = new Uint8Array(tris * 9);
-  const seen = new Uint32Array(tris);
+  let seen = new Uint32Array(tris);
   const isDoor = new Uint8Array(tris);
   for (let t = 0; t < tris; t++) {
     let inside = true;
@@ -70,9 +73,24 @@ window.cull = async (url) => {
     shoot();
   }
   for (const { lean } of STOPS) if (lean) { camera.position.set(lean.x, lean.y, lean.z); camera.rotation.set(lean.pitch, -lean.yaw, 0); shoot(); }
-  let bits = "";
-  const out = new Uint8Array(Math.ceil(tris / 8));
-  for (let t = 0; t < tris; t++) if (seen[t] >= 44) out[t >> 3] |= 1 << (t & 7);
-  for (const b of out) bits += String.fromCharCode(b);
-  return { total: tris, kept: btoa(bits) };
+  const pack = (enough: number) => {
+    let bits = "";
+    const out = new Uint8Array(Math.ceil(tris / 8));
+    for (let t = 0; t < tris; t++) if (isDoor[t] || seen[t] >= enough) out[t >> 3] |= 1 << (t & 7);
+    for (const b of out) bits += String.fromCharCode(b);
+    return btoa(bits);
+  };
+  const kept = pack(44);
+  // Every corner the head can reach by following the pointer, a little past both ends of the stretch.
+  const shown = STRETCHES.map(([from, to]) => {
+    seen = new Uint32Array(tris);
+    for (const tall of [false, true]) for (let a = Math.max(0, from - 0.06); a <= to + 0.06; a += 0.075) for (const [x, y] of [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+      viewAt(a, tall, v);
+      camera.position.set(v.x + x * 0.095, v.y + y * 0.037, v.z);
+      camera.rotation.set(v.pitch, -v.yaw, 0);
+      shoot();
+    }
+    return pack(12);
+  });
+  return { total: tris, kept, shown };
 };

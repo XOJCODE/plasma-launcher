@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
-const dist = path.resolve(import.meta.dirname, "../dist");
+const dist = path.resolve(process.env.DIST ?? path.join(import.meta.dirname, "../dist"));
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png", ".woff2": "font/woff2", ".mp4": "video/mp4", ".opus": "audio/ogg", ".ogg": "audio/ogg" };
 /** Serves dist/ the way the live site does, under /plasma-launcher/. */
 export async function serve(port = 0) {

@@ -185,14 +185,18 @@ export async function openRoom(canvas: HTMLCanvasElement, base: string, marks: M
     p[9] = -view.up * cy;
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
     haze.update(time / 1000, camera);
-    crop(camera);
+    crop(camera, near ? null : at.along);
+    door.watch(camera);
     renderer.render(scene, camera);
     draws++;
     if (at.along < 0.9) for (const mark of MARKS) {
       const el = marks.get(mark.id);
       if (!el) continue;
       spot.fromArray(mark.at).project(camera);
-      el.style.transform = `translate3d(${Math.max(56, Math.min(w - 78, ((spot.x + 1) * w) / 2))}px,${((1 - spot.y) * h) / 2}px,0) translate(-50%,-100%)`;
+      const x = ((spot.x + 1) * w) / 2;
+      // A label goes with its thing: when that is out of the picture, so is the label.
+      el.toggleAttribute("data-out", x < 0 || x > w);
+      el.style.transform = `translate3d(${Math.max(64, Math.min(w - 88, x))}px,${((1 - spot.y) * h) / 2}px,0) translate(-50%,-100%)`;
     }
   };
 

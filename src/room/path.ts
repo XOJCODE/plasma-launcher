@@ -63,6 +63,9 @@ export const STOPS: Stop[] = [
   },
 ];
 
+/** The stretches of the walk that look across the whole room. Each has its own list of what can be seen from it. */
+export const STRETCHES = [[0, 0.75], [0.75, 2.4]] as const;
+
 const KEYS = ["x", "y", "z", "yaw", "pitch", "right", "up"] as const;
 
 /** Writes the view at `along` (0 is the first stop, 1 the second) into `out`. */

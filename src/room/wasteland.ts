@@ -91,10 +91,10 @@ class Heap {
   box(size: [number, number, number], at: [number, number, number], tint: string, turn: [number, number, number] = [0, 0, 0]) {
     this.add(new THREE.BoxGeometry(...size), new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(...turn)).setPosition(...at), tint);
   }
-  /** A round bar from `a` to `b`. */
+  /** A round bar from `a` to `b`, open at the ends: nothing out there is near enough to look into. */
   bar(a: THREE.Vector3, b: THREE.Vector3, ra: number, rb: number, tint: string, sides = 6) {
     const d = b.clone().sub(a);
-    const g = new THREE.CylinderGeometry(rb, ra, d.length(), sides, 1);
+    const g = new THREE.CylinderGeometry(rb, ra, d.length(), sides, 1, true);
     const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
     this.add(g, new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), q, new THREE.Vector3(1, 1, 1)), tint);
   }

@@ -185,13 +185,22 @@ export function hangDoor(parts: ReturnType<typeof splitDoor>, materials: THREE.S
       leaf.matrixWorldNeedsUpdate = true;
     });
     gap.value = open > 0 ? 1 : 0;
-    outside.group.visible = open > 0;
     day.value = ease(open);
   };
   pose();
 
+  // The doorway, and as far into the room as the dust blows.
+  const sill = new THREE.Box3(new THREE.Vector3(AT.x - 1, 0, AT.z - 0.1), new THREE.Vector3(AT.x + 1, 2.4, AT.z + 1.2));
+  const frustum = new THREE.Frustum();
+  const matrix = new THREE.Matrix4();
+  outside.group.visible = false;
+
   return {
     group,
+    /** The desert is only drawn while the doors are open and the doorway is in the picture. */
+    watch(camera: THREE.Camera) {
+      outside.group.visible = open > 0 && frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse)).intersectsBox(sill);
+    },
     /** Moves the leaves on by `dt` seconds. True while there is something to see moving. */
     live(dt: number, still: boolean) {
       // The dust keeps drifting for as long as the doors stand open.
