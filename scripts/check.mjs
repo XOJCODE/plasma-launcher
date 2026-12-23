@@ -1,0 +1,85 @@
+// Uses every control on the page the way a visitor would. node scripts/check.mjs [url]
+import { chromium } from "playwright-core";
+import { serve } from "./serve.mjs";
+const site = process.argv[2] ? null : await serve();
+const url = process.argv[2] ?? site.url;
+const said = [];
+let bad = 0;
+const ok = (name, pass, more = "") => { bad += !pass; console.log(pass ? "PASS" : "FAIL", name, more); };
+const start = async (opts, args = ["--ignore-gpu-blocklist"]) => {
+  const browser = await chromium.launch({ executablePath: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", headless: true, args: [...args, "--autoplay-policy=user-gesture-required"] });
+  const page = await browser.newPage(opts);
+  page.on("console", (m) => ["error", "warning"].includes(m.type()) && said.push(m.text().slice(0, 160)));
+  page.on("pageerror", (e) => said.push(String(e)));
+  page.on("response", (r) => r.status() >= 400 && said.push(`${r.status()} ${r.url()}`));
+  await page.goto(url);
+  await page.waitForFunction(() => ["live", "still"].includes(document.documentElement.dataset.room), null, { timeout: 40000 });
+  await page.waitForTimeout(500);
+  return [browser, page];
+};
+const y = (p) => p.evaluate(() => Math.round(scrollY));
+const live = async () => {
+  const [browser, p] = await start({ viewport: { width: 1366, height: 768 } });
+  ok("room is live", (await p.evaluate(() => document.documentElement.dataset.room)) === "live");
+  await p.mouse.move(700, 300); await p.mouse.wheel(0, 600); await p.waitForTimeout(700);
+  ok("wheel scrolls", (await y(p)) > 300, await y(p));
+  await p.keyboard.press("End"); await p.waitForTimeout(1500);
+  ok("End key scrolls", (await p.evaluate(() => scrollY + innerHeight >= document.documentElement.scrollHeight - 2)));
+  ok("rail says 100", (await p.getAttribute(".rail", "aria-valuenow")) === "100");
+  await p.keyboard.press("Home"); await p.waitForTimeout(1500);
+  const box = async () => p.locator(".rail b").boundingBox();
+  let b = await box();
+  await p.mouse.move(b.x + 11, b.y + 20); await p.mouse.down(); await p.mouse.move(b.x + 11, b.y + 220, { steps: 8 }); 
+  const drag = await y(p); const b2 = await box(); await p.mouse.up();
+  ok("rail drags", drag > 1500 && Math.abs(b2.y - b.y - 200) < 3, `${drag}px, slider ${Math.round(b2.y - b.y)}px`);
+  await p.mouse.click(b.x + 11, 700); await p.waitForTimeout(1500);
+  ok("rail click jumps", (await y(p)) > drag + 1000, await y(p));
+  await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await p.waitForTimeout(500);
+  await p.click('[data-mark="radio"]'); await p.waitForTimeout(1800);
+  ok("room label walks to its station", (await p.textContent("#here")) === "Radio");
+  await p.click('[data-tune="98.3"]'); await p.waitForTimeout(1200);
+  ok("radio plays", (await p.getAttribute('[data-tune="98.3"]', "aria-pressed")) === "true" && (await p.textContent("#radio-say")).startsWith("Playing"));
+  await p.screenshot({ path: "../../tmp-doors/radio-on.jpg", type: "jpeg" });
+  await p.click('[data-tune="98.3"]');
+  ok("radio stops", (await p.textContent("#radio-say")) === "");
+  await p.click('.plan [data-at="store"]'); await p.waitForTimeout(1800);
+  await p.click('#store .btn'); await p.waitForSelector("dialog[open]"); await p.waitForTimeout(300);
+  ok("screen opens", (await p.textContent("#viewer-h")) === "Store terminal" && await p.evaluate(() => document.querySelector("#viewer-img").naturalWidth > 900));
+  await p.screenshot({ path: "../../tmp-doors/viewer.jpg", type: "jpeg" });
+  await p.keyboard.press("ArrowRight");
+  ok("arrow key moves on", (await p.textContent("#viewer-h")) === "Radio");
+  await p.keyboard.press("Escape"); await p.waitForTimeout(800);
+  ok("Esc closes", !(await p.evaluate(() => document.querySelector("dialog").open)));
+  await p.locator("#play").scrollIntoViewIfNeeded(); await p.click("#play"); await p.waitForTimeout(1800);
+  const film = await p.evaluate(() => { const v = document.querySelector("video"); return [v.currentTime, v.videoWidth, v.duration, v.error?.message ?? ""]; });
+  ok("trailer plays", film[0] > 0.3, film.join(" "));
+  await p.evaluate(() => document.querySelector("video").pause());
+  await p.evaluate(() => document.querySelector("#door").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(2200);
+  ok("doors open by themselves", (await p.textContent("#leaves")) === "Shut the doors");
+  await p.click("#leaves"); await p.waitForTimeout(1300);
+  ok("doors shut by hand", (await p.textContent("#leaves")) === "Open the doors");
+  await p.screenshot({ path: "../../tmp-doors/shut.jpg", type: "jpeg" });
+  const links = await p.evaluate(() => [...new Set([...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")))]);
+  for (const l of links) {
+    if (l[0] === "#") ok(`link ${l}`, await p.evaluate((l) => !!document.querySelector(l), l));
+    else { const r = await fetch(new URL(l, url), { method: "HEAD" }); ok(`link ${l.slice(0, 90)}`, r.ok, r.status + " " + (r.headers.get("content-length") ?? "")); }
+  }
+  const small = await p.evaluate(() => [...document.querySelectorAll("main *, footer *")].filter((e) => e.childNodes.length && [...e.childNodes].some((n) => n.nodeType === 3 && n.data.trim()) && parseFloat(getComputedStyle(e).fontSize) < 13).length);
+  ok("no text under 13px", !small);
+  await browser.close();
+};
+const still = async (name, opts, args) => {
+  const [browser, p] = await start(opts, args);
+  ok(`${name}: stills stand in`, (await p.evaluate(() => document.documentElement.dataset.room)) === "still");
+  await p.evaluate(() => document.querySelector("#bench").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(700);
+  ok(`${name}: still follows the page`, await p.evaluate(() => { const i = document.querySelector("#still"); return i.currentSrc.endsWith("bench.webp") && i.naturalWidth === 1600; }));
+  await p.click("#bench .btn"); await p.waitForTimeout(400);
+  ok(`${name}: screen opens`, (await p.textContent("#viewer-h")) === "Test bench");
+  await browser.close();
+};
+const view = { width: 1366, height: 768 };
+await live();
+await Promise.all([still("reduced motion", { viewport: view, reducedMotion: "reduce" }), still("no 3D", { viewport: view }, ["--disable-gpu", "--disable-3d-apis"])]);
+ok("quiet console", !said.filter((s) => !/WebGL|context/i.test(s)).length, [...new Set(said)].join(" | "));
+console.log(bad ? `${bad} FAILED` : "all passed");
+site?.close();
