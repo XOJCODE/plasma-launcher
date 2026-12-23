@@ -1,8 +1,10 @@
 node_modules/
 dist/
 shots/
+shots-v5/
+design/references/
+design/trailer-build/
 .edge-profiles/
 .taste-skill/
-design/references/
 core
 *.log

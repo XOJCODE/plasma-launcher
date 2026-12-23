@@ -1,58 +1,92 @@
-# Plasma Launcher — downloader site
+<div align="center">
+  <a href="https://xojcode.github.io/plasma-launcher/">
+    <img src="docs/media/banner.png" alt="Plasma Launcher — a Steam catalog launcher set in a Fallout environment" width="100%">
+  </a>
+</div>
 
-The public download home for **Plasma Launcher**, the Steam catalog launcher set in a Fallout environment.
+<h1 align="center">Plasma Launcher</h1>
 
-- Stack: **React 19 + TypeScript + Vite 6** (static build), plain CSS, no runtime 3D libraries.
-- Pages: one lean route — reactive Fallout key-art hero, **Inside the app** interactive viewer, Download.
-- Hosting: GitHub Pages (free, public) → https://xojcode.github.io/plasma-launcher/
+<p align="center">
+  A Steam catalog launcher set inside a Fallout-style room.<br>
+  Walk the office, search the store, check FPS for your PC, and press <kbd>Tab</kbd> for the Pip-Boy.
+</p>
 
-## Structure
+<p align="center">
+  <a href="https://xojcode.github.io/plasma-launcher/"><img alt="Website" src="https://img.shields.io/badge/website-live-F0B64C?style=flat-square&labelColor=0B0907"></a>
+  <a href="https://github.com/XOJCODE/plasma-launcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/XOJCODE/plasma-launcher?style=flat-square&label=download&color=F0B64C&labelColor=0B0907"></a>
+  <img alt="Windows 10 / 11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0B0907?style=flat-square&logoColor=F0B64C">
+  <img alt="Tauri 2" src="https://img.shields.io/badge/Tauri-2-0B0907?style=flat-square&logoColor=F0B64C">
+  <img alt="Unofficial fan project" src="https://img.shields.io/badge/fan%20project-unofficial-0B0907?style=flat-square">
+</p>
 
-- `src/App.tsx` — Hero (reactive image), Inside the app section (`AppViewer`), Download, footer.
-- `src/components/AppViewer.tsx` — **real screenshots of the installed Plasma Launcher** (from
-  `C:\AI-WORKSPACE\Projects\SteamPulse\design\after`, captured 22 Dec 2026 at 1366×767), shown via
-  seven tabs: Room, Store terminal, Game page, Library, Test bench, Radio, Fuse box. Images are stored
-  in `public/media/app/` and displayed unfiltered. No reconstruction; every button is a tab that works.
-- `src/config.ts` — installer link (`SITE.downloadUrl`), live now: GitHub Release v1.0.0 asset
-  `PlasmaLauncher-Setup.exe` (12,381,868 bytes, SHA-256 c22fc5f5dbf1020477f745444d349141ec18770566c6638454c36fc24309cd7d).
-- `src/styles.css` — layout, tokens, responsive rules, reduced-motion handling.
-- `public/brand/` — `hero-fallout.jpg` (reactive hero key art), `app-room.jpg` (actual app room
-  render), Q-35 weapon cut-out logo (`q35-weapon.png`), transparent icons 16–512 and
-  `PlasmaLauncher.ico` (16/24/32/48/64/128/256). No boxes or plates.
-- `public/media/` — real Counter-Strike 2 store screenshots shown inside the terminal preview.
-- `design/references/` — reference material (Q-35 weapon, Josh's Fallout terminal/room images,
-  Fallout key art candidates). Not part of the published build.
-- `scripts/shot.mjs`, `scripts/check-viewer.mjs` — Playwright (Edge) screenshot and viewer
-  interaction checks.
-- `scripts/deploy-gh-pages.ps1` — builds and pushes `dist/` to the `gh-pages` branch.
-- `scripts/shot-app-room.mjs` — captured the app's room render from the app's own `preview.html`
-  dev server at 1366×768 into `public/brand/app-room.jpg`.
+<div align="center">
+  <a href="docs/media/trailer.mp4">
+    <img src="docs/media/trailer.gif" alt="22-second Plasma Launcher trailer: the room, the store terminal, the game file and the Pip-Boy" width="760">
+  </a>
+  <br>
+  <sub><a href="docs/media/trailer.mp4"><b>▶ Watch the 22-second trailer with sound (MP4)</b></a> · the GIF above is a silent preview</sub>
+</div>
 
-## Commands
+## One room instead of a menu bar
+
+Most launchers are lists. Plasma Launcher puts the store, your library and your PC's FPS forecast inside a single, hand-built 3D room. Every station is an interface; the Pip-Boy opens the same things from anywhere.
+
+| | |
+|---|---|
+| **Store terminal** | Search the Steam catalog, sort deals, see review scores, prices and a per-game FPS forecast. |
+| **Game file** | Real cover art, screenshots and trailers with sound — trailers fade the radio out without pausing it. |
+| **Bookshelf library** | Your installed games on wooden shelves, fetched locally. |
+| **Test bench** | Your CPU, GPU and RAM in plain numbers, plus FPS bench counts on real hardware. |
+| **Radio** | New Vegas Radio, The Ballroom, Cellar Jazz and Dust Road Radio. 46 bundled tracks, or bring your own folder. |
+| **Pip-Boy 3000** | <kbd>Tab</kbd> opens store, library, bench, radio, settings, uplink and help with keyboard, mouse or controller. |
+| **Audio** | Five labelled channels, per-channel tests, and a sound pack built from real CC0 recordings. |
+| **Updates** | Signed in-app updates: download, install and restart from inside Settings. |
+
+## Screenshots
+
+| | |
+|---|---|
+| ![The room](docs/media/shot-room.png) | ![Store terminal](docs/media/shot-store.png) |
+| ![Game file and FPS forecast](docs/media/shot-game.png) | ![Pip-Boy 3000](docs/media/shot-pipboy.png) |
+| ![Radio](docs/media/shot-radio.png) | ![Test bench](docs/media/shot-bench.png) |
+
+More screens — first-launch intro, media viewer, audio mixer, controller prompts and the Help stand — are on the [website](https://xojcode.github.io/plasma-launcher/#app).
+
+## Download
+
+**Windows 10 / 11 (64-bit)** · free · no account · no telemetry
+
+- **[Download the latest release](https://github.com/XOJCODE/plasma-launcher/releases/latest)**
+- Optional installer components: pre-cached store data and the soundtrack pack.
+- Music can also be installed later from **Settings → Soundtrack pack**.
+- Later updates install from inside the app: **Settings → Updates**.
+
+> The installer is not code-signed yet, so Windows SmartScreen may ask you to confirm.
+
+## Under the hood
+
+- **Rust + Tauri 2** desktop shell, SQLite local library, updater plugin.
+- **React + TypeScript + Vite** frontend.
+- **three.js** room, props, lighting and post-processing — modeled and textured procedurally in code, no Blender files.
+- **GitHub Pages** website in this same repository (`src/` → `dist/` → `gh-pages`).
+- 1366×768 target display; runs on integrated graphics.
+
+<details>
+<summary><b>Run the website locally</b></summary>
 
 ```sh
 npm install
 npm run dev        # local dev server
-npm run build      # tsc --noEmit + vite build -> dist/
-node scripts/shot.mjs        # needs dist served at http://127.0.0.1:8765/
-node scripts/check-viewer.mjs
+npm run build      # tsc + vite build -> dist/
+python scripts/make_trailer.py     # rebuild trailer MP4/GIF/poster from app screenshots
+node scripts/make_banner.mjs       # rebuild README banner + share card
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\deploy-gh-pages.ps1
 ```
 
-## Download link
+</details>
 
-Edit `src/config.ts`:
+## Credits & disclaimer
 
-```ts
-downloadUrl: "https://github.com/XOJCODE/plasma-launcher/releases/latest/download/PlasmaLauncher-Setup.exe"
-```
+Plasma Launcher is an unofficial, fan-made project. Not affiliated with, endorsed by, or sponsored by Bethesda Softworks, ZeniMax Media, Obsidian Entertainment, or Valve Corporation / Steam. Fallout and all related names and trademarks belong to their owners.
 
-Then `npm run build` and run the deploy script.
-
-## Notes
-
-- Fallout: New Vegas and the Fallout show are visual inspiration only. Not affiliated with Valve,
-  Bethesda Game Studios, Obsidian Entertainment or Microsoft. Steam is a trademark of Valve.
-- Reference art in `design/references/` and the hero/room images are used as visual direction /
-  app preview; the public build is a static site with no analytics, cookies or tracking scripts.
-- Fonts: Big Shoulders Display + IBM Plex Mono (SIL OFL, served from Google Fonts).
+The complete release bundles the owner-supplied soundtrack, public-domain radio recordings and recorded CC0/public-domain sound effects. See `CREDITS.md` / `SOUND-CREDITS` inside the release for sources and licences. Any third-party audio supplied by a user remains the user's responsibility.

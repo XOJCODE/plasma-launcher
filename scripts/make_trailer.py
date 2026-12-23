@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Build the Plasma Launcher short trailer (MP4 + GIF + poster) from real app screenshots.
+
+Run from the site project root:  python scripts/make_trailer.py
+Outputs: public/media/trailer.mp4, docs/media/trailer.mp4, docs/media/trailer.gif, docs/media/poster.jpg
+"""
+from __future__ import annotations
+
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FFMPEG = Path(r"C:\AI-WORKSPACE\Tools\ffmpeg\ffmpeg-9.1-essentials_build\bin\ffmpeg.exe")
+BUILD = ROOT / "design" / "trailer-build"
+FONTS = Path(r"C:\Windows\Fonts")
+
+SCENES = [
+    dict(kind="title", image="public/brand/hero-fallout.jpg"),
+    dict(image="public/media/app/room.png", kicker="WALK THE ROOM", title="Every station is the interface."),
+    dict(image="public/media/app/store.png", kicker="SEARCH STEAM", title="Browse the catalog. Check FPS on your PC."),
+    dict(image="public/media/app/game.png", kicker="FPS FORECAST", title="See how your PC would run it."),
+    dict(image="public/media/app/pipboy.png", kicker="PIP-BOY 3000", title="Tab opens everything, anywhere."),
+    dict(image="public/media/app/radio.png", kicker="RADIO", title="46 tracks on New Vegas Radio. Or bring your own."),
+    dict(image="public/media/app/lightbox.png", kicker="TRAILERS & SCREENS", title="Clean art, full screen, sound that ducks itself."),
+    dict(kind="outro", image="public/media/app/room.png"),
+]
+D = 3.2  # seconds per scene
+XF = 0.5
+FPS = 30
+
+
+def run(args: list[str], cwd: Path = BUILD) -> None:
+    p = subprocess.run(args, cwd=str(cwd), capture_output=True, text=True)
+    if p.returncode != 0:
+        print("CMD FAILED:", " ".join(args), file=sys.stderr)
+        print(p.stderr[-2500:], file=sys.stderr)
+        sys.exit(1)
+
+
+def main() -> int:
+    if not FFMPEG.exists():
+        print("ffmpeg missing:", FFMPEG)
+        return 1
+    if BUILD.exists():
+        shutil.rmtree(BUILD)
+    (BUILD / "fonts").mkdir(parents=True)
+    (BUILD / "captions").mkdir()
+    (BUILD / "scenes").mkdir()
+    for f in ("bahnschrift.ttf", "consola.ttf", "consolab.ttf"):
+        shutil.copyfile(FONTS / f, BUILD / "fonts" / f)
+
+    # copy images into build to use simple relative paths
+    for i, sc in enumerate(SCENES):
+        src = ROOT / sc["image"]
+        ext = src.suffix.lower()
+        shutil.copyfile(src, BUILD / f"scenes/img{i}{ext}")
+        sc["src"] = f"scenes/img{i}{ext}"
+
+    cap = {
+        "title": ("PLASMA LAUNCHER", "A Steam catalog launcher set in a Fallout environment."),
+        "outro": ("PLASMA LAUNCHER", "Free  ·  Windows 10 / 11  ·  updates from inside the app"),
+        "footer": "github.com/XOJCODE/plasma-launcher",
+    }
+    for key, vals in cap.items():
+        for j, text in enumerate(vals):
+            (BUILD / "captions" / f"{key}{j}.txt").write_text(text, encoding="utf-8")
+    (BUILD / "captions" / "footer.txt").write_text(cap["footer"], encoding="utf-8")
+    (BUILD / "captions" / "brand.txt").write_text("PLASMA LAUNCHER", encoding="utf-8")
+    (BUILD / "captions" / "outro1.txt").write_text("Free  ·  Windows 10 / 11  ·  updates from inside the app", encoding="utf-8")
+
+    # ---- per scene clips ----
+    for i, sc in enumerate(SCENES):
+        vf = (
+            "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720,"
+            "zoompan=z='min(zoom+0.00045,1.08)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=96:s=1280x720:fps=30"
+        )
+        if sc.get("kind") == "title":
+            (BUILD / "captions" / "title0.txt").write_text("PLASMA LAUNCHER", encoding="utf-8")
+            (BUILD / "captions" / "title1.txt").write_text("A Steam catalog launcher set in a Fallout environment.", encoding="utf-8")
+            vf += (
+                ",drawbox=x=0:y=0:w=iw:h=ih:color=black@0.58:t=fill"
+                ",drawtext=fontfile=fonts/bahnschrift.ttf:textfile=captions/title0.txt:fontsize=104:fontcolor=0xF3E6C8:x=(w-text_w)/2:y=(h-text_h)/2-50:shadowcolor=black@0.9:shadowx=3:shadowy=3"
+                ",drawtext=fontfile=fonts/consola.ttf:textfile=captions/title1.txt:fontsize=26:fontcolor=0xD8C9A8:x=(w-text_w)/2:y=(h-text_h)/2+70:shadowcolor=black@0.9:shadowx=2:shadowy=2"
+            )
+        elif sc.get("kind") == "outro":
+            vf += (
+                ",drawbox=x=0:y=0:w=iw:h=ih:color=black@0.66:t=fill"
+                ",drawtext=fontfile=fonts/bahnschrift.ttf:textfile=captions/title0.txt:fontsize=92:fontcolor=0xF3E6C8:x=(w-text_w)/2:y=(h-text_h)/2-60:shadowcolor=black@0.9:shadowx=3:shadowy=3"
+                ",drawtext=fontfile=fonts/consola.ttf:textfile=captions/outro1.txt:fontsize=25:fontcolor=0xD8C9A8:x=(w-text_w)/2:y=(h-text_h)/2+58:shadowcolor=black@0.9:shadowx=2:shadowy=2"
+                ",drawtext=fontfile=fonts/consolab.ttf:textfile=captions/footer.txt:fontsize=24:fontcolor=0xFFB347:x=(w-text_w)/2:y=(h-text_h)/2+118:shadowcolor=black@0.9:shadowx=2:shadowy=2"
+            )
+        else:
+            (BUILD / "captions" / f"k{i}.txt").write_text(sc["kicker"], encoding="utf-8")
+            (BUILD / "captions" / f"t{i}.txt").write_text(sc["title"], encoding="utf-8")
+            vf += (
+                ",drawbox=x=0:y=h-176:w=iw:h=176:color=black@0.55:t=fill"
+                ",drawtext=fontfile=fonts/consolab.ttf:textfile=captions/brand.txt:fontsize=15:fontcolor=0xFFB347@0.9:x=64:y=42:shadowcolor=black@0.8:shadowx=2:shadowy=2"
+                f",drawtext=fontfile=fonts/consola.ttf:textfile=captions/k{i}.txt:fontsize=22:fontcolor=0xFFB347:x=64:y=h-134:shadowcolor=black@0.9:shadowx=2:shadowy=2"
+                f",drawtext=fontfile=fonts/bahnschrift.ttf:textfile=captions/t{i}.txt:fontsize=40:fontcolor=0xF7F1E3:x=64:y=h-98:shadowcolor=black@0.9:shadowx=2:shadowy=2"
+            )
+        vf += ",format=yuv420p"
+        out = BUILD / "scenes" / f"clip{i}.mp4"
+        run([
+            str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error",
+            "-i", sc["src"], "-vf", vf, "-frames:v", "96", "-r", str(FPS),
+            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", str(out),
+        ])
+
+    # ---- xfade chain ----
+    inputs: list[str] = []
+    for i in range(len(SCENES)):
+        inputs += ["-i", f"scenes/clip{i}.mp4"]
+    parts = []
+    prev = "[0:v]"
+    for i in range(1, len(SCENES)):
+        off = round(i * (D - XF), 2)
+        outl = f"[x{i}]"
+        parts.append(f"{prev}[{i}:v]xfade=transition=fade:duration={XF}:offset={off}{outl}")
+        prev = outl
+    total = round(len(SCENES) * D - (len(SCENES) - 1) * XF, 2)
+    parts.append(f"{prev}fade=t=in:st=0:d=0.4,fade=t=out:st={total-0.8:.2f}:d=0.8,format=yuv420p[v]")
+    fg = BUILD / "xfade.txt"
+    fg.write_text(";\n".join(parts), encoding="utf-8")
+    silent = BUILD / "trailer_silent.mp4"
+    run([
+        str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error", *inputs,
+        "-/filter_complex", "xfade.txt", "-map", "[v]",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart", "-r", str(FPS), str(silent),
+    ])
+
+    # ---- add subtle CC0 room ambience bed ----
+    amb = Path(r"C:\AI-WORKSPACE\Plasma-Launcher-Sounds\sourced\room_ambience.wav")
+    final = BUILD / "trailer.mp4"
+    if amb.exists():
+        run([
+            str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error",
+            "-i", str(silent), "-i", str(amb),
+            "-filter_complex", f"[1:a]atrim=0:{total},volume=0.9,afade=t=in:st=0:d=1.2,afade=t=out:st={total-1.6:.2f}:d=1.6[a]",
+            "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "112k", "-shortest", str(final),
+        ])
+    else:
+        shutil.copyfile(silent, final)
+
+    # ---- outputs ----
+    out_pub = ROOT / "public" / "media" / "trailer.mp4"
+    out_doc = ROOT / "docs" / "media" / "trailer.mp4"
+    out_doc.parent.mkdir(parents=True, exist_ok=True)
+    out_pub.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(final, out_pub)
+    shutil.copyfile(final, out_doc)
+
+    # poster (room scene at ~4.5s)
+    poster = ROOT / "docs" / "media" / "poster.jpg"
+    run([str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error", "-ss", "4.6", "-i", str(final), "-frames:v", "1", "-q:v", "2", str(poster)])
+    shutil.copyfile(poster, ROOT / "public" / "media" / "trailer-poster.jpg")
+
+    # Short looping GIF for the GitHub README: room, store, game page, Pip-Boy (~10 s, <6 MB)
+    gif = ROOT / "docs" / "media" / "trailer.gif"
+    run([
+        str(FFMPEG), "-y", "-hide_banner", "-loglevel", "error", "-ss", "2.55", "-t", "10.2", "-i", str(final),
+        "-vf", "fps=7,scale=640:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=48:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=4",
+        "-loop", "0", str(gif),
+    ])
+    print("total_seconds", total)
+    for p in (out_pub, gif, poster):
+        print(p, p.stat().st_size)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
