@@ -181,6 +181,7 @@ for (const key of keys) key.addEventListener("click", async () => {
   if (key.getAttribute("aria-pressed") === "true") return off();
   keys.forEach((k) => k.setAttribute("aria-pressed", String(k === key)));
   live?.radio(true, Number(key.dataset.tune));
+  say.textContent = "Tuning in…";
   record.src = `./sound/${key.dataset.record}.opus`;
   try {
     await record.play();

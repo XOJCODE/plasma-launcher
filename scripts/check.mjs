@@ -37,8 +37,10 @@ const live = async () => {
   await p.evaluate(() => scrollTo({ top: 0, behavior: "instant" })); await p.waitForTimeout(500);
   await p.click('[data-mark="radio"]'); await p.waitForTimeout(1800);
   ok("room label walks to its station", (await p.textContent("#here")) === "Radio");
-  await p.click('[data-tune="98.3"]'); await p.waitForTimeout(1200);
-  ok("radio plays", (await p.getAttribute('[data-tune="98.3"]', "aria-pressed")) === "true" && (await p.textContent("#radio-say")).startsWith("Playing"));
+  await p.click('[data-tune="98.3"]'); let t0 = Date.now();
+  await p.waitForFunction(() => document.querySelector("#radio-say").textContent.startsWith("Playing"), null, { timeout: 12000 }).catch(() => {});
+  const tuned = Date.now() - t0;
+  ok("radio plays", (await p.getAttribute('[data-tune="98.3"]', "aria-pressed")) === "true" && (await p.textContent("#radio-say")).startsWith("Playing"), `after ${tuned} ms`);
   await p.screenshot({ path: "../../tmp-doors/radio-on.jpg", type: "jpeg" });
   await p.click('[data-tune="98.3"]');
   ok("radio stops", (await p.textContent("#radio-say")) === "");
@@ -50,9 +52,11 @@ const live = async () => {
   ok("arrow key moves on", (await p.textContent("#viewer-h")) === "Radio");
   await p.keyboard.press("Escape"); await p.waitForTimeout(800);
   ok("Esc closes", !(await p.evaluate(() => document.querySelector("dialog").open)));
-  await p.locator("#play").scrollIntoViewIfNeeded(); await p.click("#play"); await p.waitForTimeout(1800);
+  await p.locator("#play").scrollIntoViewIfNeeded(); await p.click("#play"); t0 = Date.now();
+  await p.waitForFunction(() => document.querySelector("video")?.currentTime > 0.3, null, { timeout: 12000 }).catch(() => {});
+  const rolled = Date.now() - t0;
   const film = await p.evaluate(() => { const v = document.querySelector("video"); return [v.currentTime, v.videoWidth, v.duration, v.error?.message ?? ""]; });
-  ok("trailer plays", film[0] > 0.3, film.join(" "));
+  ok("trailer plays", film[0] > 0.3, `${film.join(" ")} after ${rolled} ms`);
   await p.evaluate(() => document.querySelector("video").pause());
   await p.evaluate(() => document.querySelector("#door").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(2200);
   ok("doors open by themselves", (await p.textContent("#leaves")) === "Shut the doors");
