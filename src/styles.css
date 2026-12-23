@@ -753,6 +753,10 @@ button, input { font: inherit; }
 .download-facts { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid rgba(230, 199, 155, 0.16); display: flex; flex-wrap: wrap; gap: 8px 22px; }
 .download-facts li { display: flex; align-items: center; gap: 7px; font-size: 0.7rem; color: #bfae95; }
 .download-facts li::before { content: "▸"; color: #a8e05f; }
+.release-notes { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; }
+.release-notes li { display: flex; align-items: baseline; gap: 8px; font-size: 0.78rem; line-height: 1.35; color: #cbb99b; }
+.release-notes li::before { content: "▸"; color: #e8c790; flex: 0 0 auto; }
+.download-upgrade { margin: 0 0 16px; font-size: 0.72rem; line-height: 1.4; color: #9f8c72; }
 .download-emblem { display: flex; align-items: center; justify-content: center; }
 .download-emblem img { height: auto; filter: drop-shadow(0 16px 34px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 24px rgba(168, 224, 95, 0.2)); }
 

@@ -122,6 +122,12 @@ function Download() {
           <p className="kicker">Free download</p>
           <h2 id="download-title">Install. Walk in.</h2>
           <p className="download-lede">Free for Windows 10 and 11. Optional pre-cached store data and soundtrack in the installer — and updates install from inside the app.</p>
+          <ul className="release-notes">
+            {SITE.releaseNotes.map((note) => (
+              <li key={note}>{note}</li>
+            ))}
+          </ul>
+          <p className="download-upgrade">Already on v1.0.0? Install this release once. Every later update arrives inside the app.</p>
           <div className="download-action">
             {ready ? (
               <a className="btn btn--primary btn--big" href={SITE.downloadUrl} target="_blank" rel="noreferrer">

@@ -40,7 +40,8 @@ Most launchers are lists. Plasma Launcher puts the store, your library and your 
 | **Radio** | New Vegas Radio, The Ballroom, Cellar Jazz and Dust Road Radio. 46 bundled tracks, or bring your own folder. |
 | **Pip-Boy 3000** | <kbd>Tab</kbd> opens store, library, bench, radio, settings, uplink and help with keyboard, mouse or controller. |
 | **Audio** | Five labelled channels, per-channel tests, and a sound pack built from real CC0 recordings. |
-| **Updates** | Signed in-app updates: download, install and restart from inside Settings. |
+| **Updates** | Signed in-app updates: download, install and restart from inside Settings or the Fuse Box. |
+| **Any window shape** | Fits small windows, standard 16:9, ultrawide and narrow layouts without clipping. |
 
 ## Screenshots
 
@@ -54,12 +55,13 @@ More screens — first-launch intro, media viewer, audio mixer, controller promp
 
 ## Download
 
-**Windows 10 / 11 (64-bit)** · free · no account · no telemetry
+**Windows 10 / 11 (64-bit)** · free · no account · no telemetry · **v1.2.0**
 
 - **[Download the latest release](https://github.com/XOJCODE/plasma-launcher/releases/latest)**
 - Optional installer components: pre-cached store data and the soundtrack pack.
 - Music can also be installed later from **Settings → Soundtrack pack**.
-- Later updates install from inside the app: **Settings → Updates**.
+- Later updates install from inside the app: **Settings → Updates** or the Fuse Box badge.
+- Already on v1.0.0? Install v1.2.0 once; every later update arrives inside the app.
 
 > The installer is not code-signed yet, so Windows SmartScreen may ask you to confirm.
 
@@ -69,7 +71,7 @@ More screens — first-launch intro, media viewer, audio mixer, controller promp
 - **React + TypeScript + Vite** frontend.
 - **three.js** room, props, lighting and post-processing — modeled and textured procedurally in code, no Blender files.
 - **GitHub Pages** website in this same repository (`src/` → `dist/` → `gh-pages`).
-- 1366×768 target display; runs on integrated graphics.
+- Fits any window shape from small windows to ultrawide; optimized for low-end integrated graphics.
 
 <details>
 <summary><b>Run the website locally</b></summary>
