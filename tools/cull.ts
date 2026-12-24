@@ -12,7 +12,7 @@ window.cull = async (url) => {
   const head = JSON.parse(new TextDecoder().decode(new Uint8Array(file, 4, size)));
   const n = head.points as number;
   const pos = new Uint16Array(file, 4 + size, n * 4);
-  const index = new Uint32Array(file, 4 + size + n * 24, head.corners);
+  const index = new Uint32Array(file, 4 + size + n * 28, head.corners);
   const tris = index.length / 3;
   const at = new Float32Array(tris * 9);
   const id = new Uint8Array(tris * 9);

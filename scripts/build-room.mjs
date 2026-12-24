@@ -30,9 +30,10 @@ const has = (bits, t) => (bits[t >> 3] >> (t & 7)) & 1;
 const size = bin.readUInt32LE(0);
 const head = JSON.parse(bin.subarray(4, 4 + size).toString());
 const n = head.points;
+if (bin.length !== 4 + size + n * 28 + head.corners * 4) throw new Error("room.bin is laid out differently now: compare the app's src/world/unpack.ts");
 const start = 4 + size;
 const copy = bin.buffer.slice(bin.byteOffset + start, bin.byteOffset + bin.length);
-const old = { pos: new Uint16Array(copy, 0, n * 4), nor: new Int8Array(copy, n * 8, n * 4), light: new Uint8Array(copy, n * 12, n * 4), uv: new Float32Array(copy, n * 16, n * 2), idx: new Uint32Array(copy, n * 24, head.corners) };
+const old = { pos: new Uint16Array(copy, 0, n * 4), nor: new Int8Array(copy, n * 8, n * 4), light: new Uint8Array(copy, n * 12, n * 4), /* n * 16 holds each lamp's share of the light, for switching lamps. The page has no switches. */ uv: new Float32Array(copy, n * 20, n * 2), idx: new Uint32Array(copy, n * 28, head.corners) };
 const names = new Map();
 // The spare fourth number of a position says which stretches of the walk (STRETCHES in path.ts) can see it.
 const flags = new Map();
@@ -71,9 +72,12 @@ execFileSync("python", ["-c", `
 import sys,glob,os
 from PIL import Image
 src,out=sys.argv[1:]
+for f in glob.glob(out+'/*.webp'): os.remove(f)
 for f in glob.glob(src+'/*.webp'):
-    slot=os.path.basename(f)[:-5]; im=Image.open(f).convert('RGB')
-    side={'atlas':2048,'wood':1024,'grain':256}.get(slot,512)
+    slot=os.path.basename(f)[:-5]
+    if slot=='nuka-label' or slot.startswith('show-') and slot not in ('show-fallout','show-fallout-4','show-76-pets'): continue
+    im=Image.open(f).convert('RGB')
+    side={'atlas':2048,'posters':1024,'wood':1024,'grain':256}.get(slot,512)
     im.resize((side,side),Image.LANCZOS).save(out+'/'+slot+'.webp',quality=78 if slot=='atlas' else 74,method=6)
 print('pictures',sum(os.path.getsize(f) for f in glob.glob(out+'/*.webp')),'bytes')
 `, from, to], { stdio: "inherit" });

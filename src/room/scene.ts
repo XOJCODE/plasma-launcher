@@ -5,7 +5,9 @@ import { BENCH_LINES, buildHaze, buildProps, FRAGMENT, GRAIN, freed, glass, LIT,
 import { zone } from "./zones";
 import { MARKS, STOPS, viewAt, type Pose, type StopId, type View } from "./path";
 
-const SURFACES = ["wood", "panel", "plaster", "concrete", "floor", "carpet", "ceiling", "metal", "coat", "hide", "stone", "atlas"];
+const SURFACES = ["wood", "panel", "plaster", "concrete", "floor", "carpet", "ceiling", "metal", "coat", "hide", "stone", "atlas", "posters", "show-fallout", "show-fallout-4", "show-76-pets"];
+/** The changing picture frames each hang on one picture here. */
+const SHOWS: Record<string, string> = { show0: "show-fallout", show1: "show-fallout-4", show2: "show-76-pets" };
 const FOV = { wide: 58, tall: 70 };
 /** The stills are 16:9 and 9:16. The live picture is cropped the way `object-fit: cover` crops them, so it lands exactly on top. */
 const SHAPE = { wide: 16 / 9, tall: 9 / 16 };
@@ -61,7 +63,7 @@ export async function openRoom(canvas: HTMLCanvasElement, base: string, marks: M
     t.needsUpdate = true;
     t.onUpdate = () => image.close();
     t.colorSpace = slot === "grain" ? THREE.NoColorSpace : THREE.SRGBColorSpace;
-    t.wrapS = t.wrapT = slot === "atlas" ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+    t.wrapS = t.wrapT = slot === "atlas" || slot === "posters" || slot.startsWith("show") ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
     t.anisotropy = slot === "grain" ? 2 : 6;
     textures.push(t);
     return t;
@@ -83,7 +85,7 @@ export async function openRoom(canvas: HTMLCanvasElement, base: string, marks: M
   textures.push(white, storeGlass, benchGlass);
   const day = { value: 0 };
   const materials = head.groups.map(({ slot }) => {
-    const map = slot === "screen" ? storeGlass : slot === "bench" ? benchGlass : slot === "glow" ? maps[SURFACES.indexOf("atlas")] : (maps[SURFACES.indexOf(slot)] ?? white);
+    const map = slot === "screen" ? storeGlass : slot === "bench" ? benchGlass : slot === "glow" ? maps[SURFACES.indexOf("atlas")] : (maps[SURFACES.indexOf(SHOWS[slot] ?? slot)] ?? white);
     const screen = slot === "screen" || slot === "bench";
     const lit = screen || slot === "glow" || slot === "bulb";
     const shine = SHINE[slot];

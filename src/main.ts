@@ -142,7 +142,7 @@ const viewer = $<HTMLDialogElement>("#viewer");
 const viewerImage = $<HTMLImageElement>("#viewer-img");
 const SCREENS: [string, string][] = [
   ["store", "Store terminal"], ["radio", "Radio"], ["fuse", "Fuse box"], ["library", "Bookshelf"], ["bench", "Test bench"], ["pipboy", "Pip-Boy 3000"],
-  ["game", "A game’s file"], ["trailer", "Trailer with sound"], ["sound", "Sound channels"], ["intro", "First launch"], ["help", "Visitor’s manual"], ["leave", "Leaving"],
+  ["game", "A game’s file"], ["trailer", "Trailer with sound"], ["sound", "Sound channels"], ["intro", "First launch"], ["help", "Visitor’s manual"], ["leave", "Leaving"], ["news", "News stand"],
 ];
 let screen = 0;
 let leaning = false;
@@ -205,18 +205,6 @@ for (const key of keys) key.addEventListener("click", async () => {
   }
 });
 record.addEventListener("ended", off);
-
-// ---- the trailer ----
-$("#play").addEventListener("click", (e) => {
-  e.preventDefault();
-  const film = document.createElement("video");
-  Object.assign(film, { controls: true, playsInline: true, src: "./media/trailer.mp4", poster: "./media/trailer-poster.jpg", width: 1280, height: 720 });
-  film.setAttribute("aria-label", "Plasma Launcher trailer, 22 seconds, with sound");
-  film.addEventListener("play", off);
-  $("#play").replaceWith(film);
-  film.focus();
-  void film.play().catch(() => {});
-});
 
 // ---- the doors ----
 const leaves = $<HTMLButtonElement>("#leaves");

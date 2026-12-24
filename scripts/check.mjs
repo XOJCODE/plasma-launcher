@@ -52,12 +52,6 @@ const live = async () => {
   ok("arrow key moves on", (await p.textContent("#viewer-h")) === "Radio");
   await p.keyboard.press("Escape"); await p.waitForTimeout(800);
   ok("Esc closes", !(await p.evaluate(() => document.querySelector("dialog").open)));
-  await p.locator("#play").scrollIntoViewIfNeeded(); await p.click("#play"); t0 = Date.now();
-  await p.waitForFunction(() => document.querySelector("video")?.currentTime > 0.3, null, { timeout: 12000 }).catch(() => {});
-  const rolled = Date.now() - t0;
-  const film = await p.evaluate(() => { const v = document.querySelector("video"); return [v.currentTime, v.videoWidth, v.duration, v.error?.message ?? ""]; });
-  ok("trailer plays", film[0] > 0.3, `${film.join(" ")} after ${rolled} ms`);
-  await p.evaluate(() => document.querySelector("video").pause());
   await p.evaluate(() => document.querySelector("#door").scrollIntoView({ behavior: "instant" })); await p.waitForTimeout(2200);
   ok("doors open by themselves", (await p.textContent("#leaves")) === "Shut the doors");
   await p.click("#leaves"); await p.waitForTimeout(1300);

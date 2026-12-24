@@ -15,7 +15,7 @@ page.on("response", (r) => r.status() >= 400 && said.push(`${r.status()} ${r.url
 await page.goto(given ?? site.url);
 await page.waitForFunction(() => ["live", "still"].includes(document.documentElement.dataset.room), null, { timeout: 30000 }).catch(() => {});
 await page.waitForTimeout(900);
-for (const id of ["top", "store", "radio", "fuse", "library", "bench", "pipboy", "trailer", "speed", "door", "end"]) {
+for (const id of ["top", "store", "radio", "fuse", "library", "bench", "pipboy", "new", "speed", "door", "end"]) {
   await page.evaluate((id) => {
     document.documentElement.style.scrollBehavior = "auto";
     if (id === "end") scrollTo(0, 1e6);

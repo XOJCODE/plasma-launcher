@@ -9,9 +9,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const edge = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const dataUrl = (p, mime) => `data:${mime};base64,${fs.readFileSync(path.join(root, p)).toString("base64")}`;
-const room = dataUrl("public/brand/hero-room.jpg", "image/jpeg");
-const store = dataUrl("public/media/app/store.png", "image/png");
-const logo = dataUrl("public/brand/q35-weapon.png", "image/png");
+const room = dataUrl("docs/media/shot-room.png", "image/png");
+const store = dataUrl("docs/media/shot-store.png", "image/png");
+const logo = dataUrl("public/apple-touch-icon.png", "image/png");
 
 const fontLink = `<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">`;
 
@@ -25,7 +25,7 @@ function htmlBanner() {
     .grain{position:absolute;inset:0;background:radial-gradient(ellipse at 18% 30%,rgba(255,179,71,.16),transparent 55%)}
     .inner{position:relative;height:100%;padding:44px 60px;display:flex;flex-direction:column;justify-content:center;max-width:780px}
     .eyebrow{display:flex;align-items:center;gap:14px;color:#ffb347;font-size:14px;letter-spacing:.22em;font-weight:600;text-transform:uppercase}
-    .eyebrow img{width:74px;height:auto;filter:drop-shadow(0 0 10px rgba(255,179,71,.35))}
+    .eyebrow img{width:44px;height:44px;border-radius:6px;filter:drop-shadow(0 0 10px rgba(255,179,71,.35))}
     h1{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:118px;line-height:.88;letter-spacing:.015em;margin:16px 0 10px;text-shadow:0 3px 0 rgba(0,0,0,.5)}
     p.sub{font-size:19px;line-height:1.45;color:#e6d9c0;max-width:620px}
     .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}
@@ -37,7 +37,7 @@ function htmlBanner() {
       <div class="eyebrow"><img src="${logo}" alt=""> Steam catalog in a Fallout room</div>
       <h1>PLASMA LAUNCHER</h1>
       <p class="sub">Walk the office. Search the store. Check FPS for your PC. Press Tab for the Pip-Boy.</p>
-      <div class="chips"><span class="chip">Free</span><span class="chip">Windows 10 / 11</span><span class="chip">v1.2.0</span><span class="chip">Pip-Boy 3000</span><span class="chip">Radio</span><span class="chip">In-app updates</span></div>
+      <div class="chips"><span class="chip">Free</span><span class="chip">Windows 10 / 11</span><span class="chip">v1.3.0</span><span class="chip">Pip-Boy 3000</span><span class="chip">Radio</span><span class="chip">In-app updates</span></div>
     </div>
     <div class="url">github.com/XOJCODE/plasma-launcher</div>
   </div></body></html>`;
@@ -52,7 +52,7 @@ function htmlOg() {
     .grain{position:absolute;inset:0;background:radial-gradient(ellipse at 20% 20%,rgba(255,179,71,.18),transparent 55%)}
     .inner{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding:56px 64px}
     .eyebrow{display:flex;align-items:center;gap:14px;color:#ffb347;font-size:15px;letter-spacing:.22em;font-weight:600;text-transform:uppercase;margin-bottom:14px}
-    .eyebrow img{width:86px;height:auto}
+    .eyebrow img{width:50px;height:50px;border-radius:6px}
     h1{font-family:'Big Shoulders Display',sans-serif;font-weight:900;font-size:150px;line-height:.86;letter-spacing:.015em;text-shadow:0 4px 0 rgba(0,0,0,.5)}
     .bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-top:18px}
     p.sub{font-size:21px;line-height:1.45;color:#e6d9c0;max-width:660px}
