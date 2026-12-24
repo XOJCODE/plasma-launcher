@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-room="poster">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Plasma Launcher: Steam catalog launcher in a Fallout room</title>
+    <meta name="description" content="Plasma Launcher is a free Steam catalog launcher for Windows 10 and 11, set in a Fallout room you walk around. Download it from GitHub." />
+    <meta name="theme-color" content="#0f0b08" />
+    <link rel="canonical" href="https://xojcode.github.io/plasma-launcher/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Plasma Launcher" />
+    <meta property="og:url" content="https://xojcode.github.io/plasma-launcher/" />
+    <meta property="og:title" content="Plasma Launcher: Steam catalog launcher in a Fallout room" />
+    <meta property="og:description" content="Plasma Launcher is a free Steam catalog launcher for Windows 10 and 11, set in a Fallout room you walk around. Download it from GitHub." />
+    <meta property="og:image" content="https://xojcode.github.io/plasma-launcher/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Plasma Launcher title over the Fallout office, with the store terminal listing Steam games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Plasma Launcher: Steam catalog launcher in a Fallout room" />
+    <meta name="twitter:description" content="Plasma Launcher is a free Steam catalog launcher for Windows 10 and 11, set in a Fallout room you walk around. Download it from GitHub." />
+    <meta name="twitter:image" content="https://xojcode.github.io/plasma-launcher/share.jpg" />
+    <meta name="twitter:image:alt" content="Plasma Launcher title over the Fallout office, with the store terminal listing Steam games." />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://xojcode.github.io/plasma-launcher/#website",
+            "url": "https://xojcode.github.io/plasma-launcher/",
+            "name": "Plasma Launcher",
+            "description": "Plasma Launcher is a free Steam catalog launcher for Windows 10 and 11, set in a Fallout room you walk around. Download it from GitHub.",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://xojcode.github.io/plasma-launcher/#app",
+            "name": "Plasma Launcher",
+            "description": "Plasma Launcher is a free Steam catalog launcher for Windows 10 and 11, set in a Fallout room you walk around. Download it from GitHub.",
+            "url": "https://xojcode.github.io/plasma-launcher/",
+            "image": "https://xojcode.github.io/plasma-launcher/share.jpg",
+            "screenshot": [
+              "https://xojcode.github.io/plasma-launcher/media/screens/store-s.webp"
+            ],
+            "operatingSystem": "Windows 10, Windows 11",
+            "applicationCategory": "UtilitiesApplication",
+            "applicationSubCategory": "Game launcher",
+            "softwareVersion": "1.3.0",
+            "downloadUrl": "https://github.com/XOJCODE/plasma-launcher/releases/latest",
+            "releaseNotes": "https://github.com/XOJCODE/plasma-launcher/releases/tag/v1.3.0",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "sameAs": [
+              "https://github.com/XOJCODE/plasma-launcher"
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="icon" href="./favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="./favicon-32.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <noscript><style>html { scrollbar-width: auto !important; } html::-webkit-scrollbar { display: block !important; } .rail { display: none; }</style></noscript>
+    <script type="module" crossorigin src="./assets/index-DgQZaGZa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bk1Ly1Xl.css">
+  </head>
+  <body>
+    <a class="skip" href="#store">Skip to the store terminal</a>
+
+    <div class="room" aria-hidden="true">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="./room/still/room-tall.webp" />
+        <img id="still" src="./room/still/room.webp" alt="" width="1600" height="900" fetchpriority="high" />
+      </picture>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <header class="bar">
+      <a class="brand" href="#top">Plasma Launcher</a>
+      <nav aria-label="Page">
+        <a href="#pipboy">Pip-Boy</a>
+        <a href="#new">What’s new</a>
+        <a href="https://github.com/XOJCODE/plasma-launcher">GitHub</a>
+      </nav>
+      <a class="btn btn--red" href="#door">Download</a>
+    </header>
+
+    <main id="page">
+      <section class="stop first" id="top" data-stop="room" aria-labelledby="top-h">
+        <nav class="marks" aria-label="Walk to a station">
+          <a href="#store" data-mark="store">Store terminal</a>
+          <a href="#radio" data-mark="radio">Radio</a>
+          <a href="#library" data-mark="library">Bookshelf</a>
+          <a href="#bench" data-mark="bench">Test bench</a>
+          <a href="#door" data-mark="door">Way out</a>
+        </nav>
+        <div class="sign sign--long">
+          <h1 id="top-h">A Steam launcher you walk around in</h1>
+          <div>
+            <p>Plasma Launcher is a Steam catalog launcher set in a Fallout room. Browse the store, open your games and test your PC. Free for Windows 10 and 11.</p>
+            <div class="row">
+              <a class="btn btn--red" href="#door">Download for Windows</a>
+              <a class="btn btn--plain" href="#new">See what’s new</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop" id="store" data-stop="store" aria-labelledby="store-h">
+        <div class="sign">
+          <button class="shot" type="button" data-screen="store"><img src="./media/screens/store-s.webp" width="640" height="359" alt="Store terminal listing Steam games with a frame-rate estimate, review score, date and price for each." loading="lazy" decoding="async" /></button>
+          <h2 id="store-h">Search Steam from the desk terminal</h2>
+          <p>Type a title and press Enter. Every result shows its price, its review score and the frame rate to expect on your PC.</p>
+          <button class="btn btn--plain" type="button" data-step="store" data-screen="store">Step up to the screen</button>
+        </div>
+      </section>
+
+      <section class="stop" id="radio" data-stop="radio" aria-labelledby="radio-h">
+        <div class="sign">
+          <button class="shot" type="button" data-screen="radio"><img src="./media/screens/radio-s.webp" width="640" height="359" alt="Radio screen tuned to Dust Road Radio, playing Wreck of the Old 97, 1924." loading="lazy" decoding="async" /></button>
+          <h2 id="radio-h">Tune the desk radio</h2>
+          <p>Three stations play eleven public-domain records from 1917 to 1925, and you can add a folder of your own music. Try one here.</p>
+          <div class="dial" role="group" aria-label="Radio stations">
+            <button type="button" data-tune="92.5" data-record="old-97" aria-pressed="false"><b>92.5</b><span>Dust Road Radio<small>Wreck of the Old 97, 1924</small></span></button>
+            <button type="button" data-tune="98.3" data-record="whispering" aria-pressed="false"><b>98.3</b><span>The Ballroom<small>Whispering, 1920</small></span></button>
+            <button type="button" data-tune="104.6" data-record="tiger-rag" aria-pressed="false"><b>104.6</b><span>Cellar Jazz<small>Tiger Rag, 1918</small></span></button>
+          </div>
+          <p class="note" id="radio-say" role="status"></p>
+          <button class="btn btn--plain" type="button" data-step="radio" data-screen="radio">Open the radio screen</button>
+        </div>
+      </section>
+
+      <section class="stop" id="fuse" data-stop="fuse" aria-labelledby="fuse-h">
+        <div class="sign">
+          <button class="shot" type="button" data-screen="fuse"><img src="./media/screens/fuse-s.webp" width="640" height="359" alt="Fuse box with four breaker switches, beside a panel showing version 1.3.0 and a button to check for updates." loading="lazy" decoding="async" /></button>
+          <h2 id="fuse-h">Install updates at the fuse box</h2>
+          <p>A sign lights up above it when a new version is out. The launcher downloads it, checks its signature and restarts.</p>
+          <button class="btn btn--plain" type="button" data-step="fuse" data-screen="fuse">Open the fuse box</button>
+        </div>
+      </section>
+
+      <section class="stop" id="library" data-stop="library" aria-labelledby="library-h">
+        <div class="sign">
+          <button class="shot" type="button" data-screen="library"><img src="./media/screens/library-s.webp" width="640" height="359" alt="Two hands holding the library book open, with four games, their play time and Install buttons on the pages." loading="lazy" decoding="async" /></button>
+          <h2 id="library-h">Your library is a book on the shelf</h2>
+          <p>Take it down and turn the pages. Play or install a game from the page, or open its file for screenshots, trailers and a frame-rate forecast.</p>
+          <button class="btn btn--plain" type="button" data-step="library" data-screen="library">Open the book</button>
+        </div>
+      </section>
+
+      <section class="stop" id="bench" data-stop="bench" aria-labelledby="bench-h">
+        <div class="sign">
+          <button class="shot" type="button" data-screen="bench"><img src="./media/screens/bench-s.webp" width="640" height="359" alt="Test bench screen listing a Ryzen 3 3300U, Radeon Vega 6 and 8 GB of memory, with counts of smooth, playable and rough games." loading="lazy" decoding="async" /></button>
+          <h2 id="bench-h">The bench says what your PC can run</h2>
+          <p>It detects your processor, graphics and memory, then sorts 12,308 well-reviewed games into smooth, playable and rough.</p>
+          <button class="btn btn--plain" type="button" data-step="bench" data-screen="bench">Read the bench</button>
+        </div>
+      </section>
+
+      <div class="solid" id="solid">
+        <section class="pip" id="pipboy" aria-labelledby="pip-h">
+          <div class="wrap">
+            <div class="head">
+              <h2 id="pip-h">Press <kbd>Tab</kbd> and the <span class="whole">Pip-Boy</span> opens over the room</h2>
+              <p>Every station is in it, so you can change a setting without crossing the office. It takes a keyboard, a mouse or a controller.</p>
+            </div>
+            <button class="shot shot--big" type="button" data-screen="pipboy"><img src="./media/screens/pipboy.webp" width="1366" height="767" alt="Pip-Boy 3000 open on the store tab, with tabs for library, test bench, radio, settings, help, uplink and news." loading="lazy" decoding="async" /></button>
+            <ul class="prints">
+              <li><button class="shot" type="button" data-screen="game"><img src="./media/screens/game-s.webp" width="640" height="359" alt="Game file for Terraria with pictures and a frame-rate forecast." loading="lazy" decoding="async" /></button><span>A game’s file</span></li><li><button class="shot" type="button" data-screen="trailer"><img src="./media/screens/trailer-s.webp" width="640" height="359" alt="A Terraria trailer playing in the terminal." loading="lazy" decoding="async" /></button><span>Trailers with sound</span></li><li><button class="shot" type="button" data-screen="sound"><img src="./media/screens/sound-s.webp" width="640" height="359" alt="Sound settings with separate sliders for interface, terminal, room and radio." loading="lazy" decoding="async" /></button><span>Five sound channels</span></li><li><button class="shot" type="button" data-screen="intro"><img src="./media/screens/intro-s.webp" width="640" height="359" alt="Welcome screen listing the stations and the controls." loading="lazy" decoding="async" /></button><span>First launch</span></li><li><button class="shot" type="button" data-screen="help"><img src="./media/screens/help-s.webp" width="640" height="359" alt="Help screen with a walkthrough and a floor plan of the room." loading="lazy" decoding="async" /></button><span>Visitor’s manual</span></li><li><button class="shot" type="button" data-screen="leave"><img src="./media/screens/leave-s.webp" width="640" height="359" alt="The doors open on the desert, with a prompt asking: are you sure you want to leave?" loading="lazy" decoding="async" /></button><span>Leaving</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="film" id="new" aria-labelledby="new-h">
+          <div class="wrap">
+            <button class="shot shot--big" type="button" data-screen="news"><img src="./media/screens/news.webp" width="1366" height="767" alt="The news stand’s paper opened up, listing what is new in version 1.3.0." loading="lazy" decoding="async" /></button>
+            <div>
+              <h2 id="new-h">New in 1.3.0: you have a body</h2>
+              <p>Look down and you are there, with a Pip-Boy on your arm. Buy a Nuka-Cola from the machine, drink it, then throw the bottle. A game’s real Steam page now opens inside the room.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="pace" id="speed" aria-labelledby="pace-h">
+          <div class="wrap">
+            <div class="head">
+              <h2 id="pace-h">60 fps on a laptop with no graphics card</h2>
+              <p>Measured on the HP laptop it was built on: Ryzen 3 3300U, Radeon Vega 6, 8 GB of memory, <span class="whole">1366 × 768</span>.</p>
+            </div>
+            <dl>
+              <div><dt>Walking the room, scrolling the store</dt><dd>60 fps</dd></div>
+              <div><dt>Starting the launcher, until the room is ready</dt><dd>4.7 s</dd></div>
+              <div><dt>Key press at the desk, until the store list shows</dt><dd>0.6 s</dd></div>
+              <div><dt>Memory in use, standing still in the room</dt><dd>878 MB</dd></div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <section class="stop last" id="door" data-stop="door" aria-labelledby="door-h">
+        <div class="sign">
+          <h2 id="door-h">Download Plasma Launcher 1.3.0</h2>
+          <p>A 36 MB installer for 64-bit Windows 10 and 11. No account, no telemetry. The news stand by the entrance lists what changed.</p>
+          <a class="btn btn--red" href="https://github.com/XOJCODE/plasma-launcher/releases/download/v1.3.0/PlasmaLauncher-Setup.exe">Download the installer</a>
+          <p class="note">Windows may ask you to confirm, because the installer is not code-signed yet. The launcher checks the signature on every update it installs.</p>
+          <div class="hash"><span>SHA-256</span><code id="hash">a69483d132536e10f373fa52a6f0a55245490380d5dd2c758b618180528961e1</code><button type="button" id="copy">Copy</button></div>
+          <div class="row row--links">
+            <a href="https://github.com/XOJCODE/plasma-launcher/releases/tag/v1.3.0">Release notes for 1.3.0</a>
+            <button type="button" id="leaves">Shut the doors</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="rail" role="scrollbar" aria-label="Scroll the page" aria-controls="page" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><b></b></div>
+
+    <nav class="plan" aria-label="Floor plan of the room">
+      <svg viewBox="-5.3 -4.8 10.6 9.6" aria-hidden="true">
+        <path class="walls" d="M-2.65-4.5H-5V4.5H5V-4.5H-.75" />
+        <g class="solids"><rect x="-2.65" y="-0.52" width="5.40" height="1.27" /><rect x="-5.00" y="-3.00" width="0.58" height="2.60" /><rect x="3.98" y="-2.60" width="1.02" height="2.40" /><rect x="-5.00" y="-4.50" width="0.90" height="1.15" /><rect x="0.55" y="-4.50" width="1.05" height="0.85" /><rect x="1.75" y="-4.50" width="0.85" height="0.75" /><rect x="3.20" y="-4.50" width="1.40" height="0.55" /><rect x="3.75" y="-3.75" width="1.00" height="0.95" /><rect x="1.20" y="0.80" width="0.55" height="0.60" /><rect x="-2.40" y="0.85" width="0.55" height="0.60" /><rect x="-3.40" y="-4.50" width="0.35" height="0.35" /><rect x="-5.00" y="2.70" width="0.70" height="1.30" /><rect x="2.75" y="-4.50" width="0.35" height="0.35" /></g>
+      </svg>
+      <svg id="me" viewBox="-.52 -.52 1.04 1.04" aria-hidden="true"><path d="M0-.5 .36.4 0 .2-.36.4Z" /></svg>
+      <a href="#store" data-at="store" style="--x:0;--z:.28"><span>Store terminal</span></a>
+      <a href="#radio" data-at="radio" style="--x:-1.25;--z:.3"><span>Radio</span></a>
+      <a href="#fuse" data-at="fuse" style="--x:-4.6;--z:1.2"><span>Fuse box</span></a>
+      <a href="#library" data-at="library" style="--x:-4.6;--z:-1.7"><span>Bookshelf</span></a>
+      <a href="#bench" data-at="bench" style="--x:4.5;--z:-1.3"><span>Test bench</span></a>
+      <a href="#door" data-at="door" style="--x:-1.7;--z:-4.4"><span>Way out</span></a>
+      <p id="here">Store terminal</p>
+    </nav>
+
+    <footer>
+      <div class="wrap">
+        <p>An unofficial, fan-made launcher. Not affiliated with or endorsed by Bethesda Softworks, ZeniMax Media, Obsidian Entertainment, or Valve Corporation / Steam. Fallout and all related names and trademarks belong to their owners.</p>
+        <p>The three records on this page are public domain, from Wikimedia Commons. The door sounds are CC0, from Freesound.</p>
+        <p class="foot"><span>© 2026 Plasma Launcher</span><a href="https://github.com/XOJCODE/plasma-launcher">Source and releases on GitHub</a></p>
+      </div>
+    </footer>
+
+    <dialog id="viewer" aria-labelledby="viewer-h">
+      <form method="dialog"><p id="viewer-h"></p><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button class="shut">Step back</button></form>
+      <img id="viewer-img" alt="" />
+    </dialog>
+  </body>
+</html>
