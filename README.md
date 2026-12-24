@@ -108,4 +108,4 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts\deploy-gh-pages.ps1
 
 Plasma Launcher is an unofficial, fan-made project. Not affiliated with, endorsed by, or sponsored by Bethesda Softworks, ZeniMax Media, Obsidian Entertainment, or Valve Corporation / Steam. Fallout and all related names and trademarks belong to their owners.
 
-The installer carries eleven public-domain radio recordings and recorded CC0 sound effects. No game music and no game files. The pictures on the walls of the room are official Fallout artwork, copyright Bethesda Softworks/ZeniMax, used as decoration without a licence. Sources and licences are in `CREDITS.md`, installed with the app.
+The installer carries eleven public-domain radio recordings and recorded CC0 sound effects. No game music and no game files. The pictures on the walls of the room are official Fallout artwork, copyright Bethesda Softworks/ZeniMax, used as decoration without a licence. Sources and licences are in `CREDITS.md`, installed with the app. Any music you add yourself remains your responsibility.
